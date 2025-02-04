@@ -1,11 +1,11 @@
 package noobanidus.mods.carrierbees.effects;
 
-import net.minecraft.potion.Effect;
-import net.minecraft.potion.EffectType;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 
-public class GenericEffect extends Effect implements IBeeEffect {
+public class GenericEffect extends MobEffect implements IBeeEffect {
   public GenericEffect() {
-    super(EffectType.HARMFUL, 0x160a82);
+    super(MobEffectCategory.HARMFUL, 0x160a82);
   }
 
   @Override

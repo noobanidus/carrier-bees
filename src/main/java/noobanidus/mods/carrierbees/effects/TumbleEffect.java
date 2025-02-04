@@ -1,11 +1,11 @@
 package noobanidus.mods.carrierbees.effects;
 
-import net.minecraft.potion.Effect;
-import net.minecraft.potion.EffectType;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 
-public class TumbleEffect extends Effect implements IBeeEffect {
+public class TumbleEffect extends MobEffect implements IBeeEffect {
   public TumbleEffect() {
-    super(EffectType.HARMFUL, 0x532eca);
+    super(MobEffectCategory.HARMFUL, 0x532eca);
   }
 
   @Override

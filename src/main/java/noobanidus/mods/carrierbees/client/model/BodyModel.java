@@ -1,15 +1,15 @@
 package noobanidus.mods.carrierbees.client.model;
 
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.model.AgeableModel;
-import net.minecraft.client.renderer.model.ModelRenderer;
-import net.minecraft.entity.AgeableEntity;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.model.AgeableListModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.world.entity.AgableMob;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.function.Function;
 
-public abstract class BodyModel<T extends AgeableEntity> extends AgeableModel<T> {
-  public ModelRenderer body;
+public abstract class BodyModel<T extends AgableMob> extends AgeableListModel<T> {
+  public ModelPart body;
 
   public BodyModel(boolean p_i225943_1_, float p_i225943_2_, float p_i225943_3_) {
     super(p_i225943_1_, p_i225943_2_, p_i225943_3_);

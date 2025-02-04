@@ -1,27 +1,27 @@
 package noobanidus.mods.carrierbees.client.particle;
 
 import net.minecraft.client.particle.*;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.particles.BasicParticleType;
-import net.minecraft.particles.IParticleData;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.SoundEvents;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.init.ModParticles;
 
 @OnlyIn(Dist.CLIENT)
-public class BoogerParticle extends SpriteTexturedParticle {
+public class BoogerParticle extends TextureSheetParticle {
   protected boolean fullbright;
 
-  private BoogerParticle(ClientWorld world, double x, double y, double z) {
+  private BoogerParticle(ClientLevel world, double x, double y, double z) {
     super(world, x, y, z);
     this.setSize(0.01F, 0.01F);
     this.gravity = 0.06F;
   }
 
-  public IParticleRenderType getRenderType() {
-    return IParticleRenderType.PARTICLE_SHEET_OPAQUE;
+  public ParticleRenderType getRenderType() {
+    return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
   }
 
   public int getLightColor(float partialTick) {
@@ -57,9 +57,9 @@ public class BoogerParticle extends SpriteTexturedParticle {
 
   @OnlyIn(Dist.CLIENT)
   static class Dripping extends BoogerParticle {
-    private final IParticleData particleData;
+    private final ParticleOptions particleData;
 
-    private Dripping(ClientWorld world, double x, double y, double z, IParticleData particleData) {
+    private Dripping(ClientLevel world, double x, double y, double z, ParticleOptions particleData) {
       super(world, x, y, z);
       this.particleData = particleData;
       this.gravity *= 0.02F;
@@ -82,14 +82,14 @@ public class BoogerParticle extends SpriteTexturedParticle {
   }
 
   @OnlyIn(Dist.CLIENT)
-  public static class DrippingBoogerFactory implements IParticleFactory<BasicParticleType> {
-    protected final IAnimatedSprite spriteWithAge;
+  public static class DrippingBoogerFactory implements ParticleProvider<SimpleParticleType> {
+    protected final SpriteSet spriteWithAge;
 
-    public DrippingBoogerFactory(IAnimatedSprite spriteWithAge) {
+    public DrippingBoogerFactory(SpriteSet spriteWithAge) {
       this.spriteWithAge = spriteWithAge;
     }
 
-    public Particle createParticle(BasicParticleType typeIn, ClientWorld worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+    public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
       BoogerParticle.Dripping dripparticle$dripping = new BoogerParticle.Dripping(worldIn, x, y, z, ModParticles.FALLING_BOOGER.get());
       dripparticle$dripping.gravity *= 0.01F;
       dripparticle$dripping.lifetime = 100;
@@ -100,14 +100,14 @@ public class BoogerParticle extends SpriteTexturedParticle {
   }
 
   @OnlyIn(Dist.CLIENT)
-  public static class FallingBoogerFactory implements IParticleFactory<BasicParticleType> {
-    protected final IAnimatedSprite spriteSet;
+  public static class FallingBoogerFactory implements ParticleProvider<SimpleParticleType> {
+    protected final SpriteSet spriteSet;
 
-    public FallingBoogerFactory(IAnimatedSprite spriteSet) {
+    public FallingBoogerFactory(SpriteSet spriteSet) {
       this.spriteSet = spriteSet;
     }
 
-    public Particle createParticle(BasicParticleType typeIn, ClientWorld worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+    public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
       BoogerParticle dripparticle = new BoogerParticle.FallingBoogerParticle(worldIn, x, y, z, ModParticles.LANDING_BOOGER.get());
       dripparticle.gravity = 0.01F;
       dripparticle.setColor(199/255.0f, 176/255.0f, 134/255.0f);
@@ -118,7 +118,7 @@ public class BoogerParticle extends SpriteTexturedParticle {
 
   @OnlyIn(Dist.CLIENT)
   static class FallingBoogerParticle extends BoogerParticle.FallingLiquidParticle {
-    private FallingBoogerParticle(ClientWorld world, double x, double y, double z, IParticleData particleData) {
+    private FallingBoogerParticle(ClientLevel world, double x, double y, double z, ParticleOptions particleData) {
       super(world, x, y, z, particleData);
     }
 
@@ -126,7 +126,7 @@ public class BoogerParticle extends SpriteTexturedParticle {
       if (this.onGround) {
         this.remove();
         this.level.addParticle(this.particleData, this.x, this.y, this.z, 0.0D, 0.0D, 0.0D);
-        this.level.playLocalSound(this.x + 0.5D, this.y, this.z + 0.5D, SoundEvents.BEEHIVE_DRIP, SoundCategory.BLOCKS, 0.3F + this.level.random.nextFloat() * 2.0F / 3.0F, 1.0F, false);
+        this.level.playLocalSound(this.x + 0.5D, this.y, this.z + 0.5D, SoundEvents.BEEHIVE_DRIP, SoundSource.BLOCKS, 0.3F + this.level.random.nextFloat() * 2.0F / 3.0F, 1.0F, false);
       }
 
     }
@@ -134,9 +134,9 @@ public class BoogerParticle extends SpriteTexturedParticle {
 
   @OnlyIn(Dist.CLIENT)
   static class FallingLiquidParticle extends BoogerParticle {
-    protected final IParticleData particleData;
+    protected final ParticleOptions particleData;
 
-    private FallingLiquidParticle(ClientWorld world, double x, double y, double z, IParticleData particleData) {
+    private FallingLiquidParticle(ClientLevel world, double x, double y, double z, ParticleOptions particleData) {
       super(world, x, y, z);
       this.particleData = particleData;
       this.lifetime = (int) (64.0D / (Math.random() * 0.8D + 0.2D));
@@ -153,21 +153,21 @@ public class BoogerParticle extends SpriteTexturedParticle {
 
   @OnlyIn(Dist.CLIENT)
   static class Landing extends BoogerParticle {
-    private Landing(ClientWorld world, double x, double y, double z) {
+    private Landing(ClientLevel world, double x, double y, double z) {
       super(world, x, y, z);
       this.lifetime = (int) (16.0D / (Math.random() * 0.8D + 0.2D));
     }
   }
 
   @OnlyIn(Dist.CLIENT)
-  public static class LandingBoogerFactory implements IParticleFactory<BasicParticleType> {
-    protected final IAnimatedSprite spriteSet;
+  public static class LandingBoogerFactory implements ParticleProvider<SimpleParticleType> {
+    protected final SpriteSet spriteSet;
 
-    public LandingBoogerFactory(IAnimatedSprite spriteSet) {
+    public LandingBoogerFactory(SpriteSet spriteSet) {
       this.spriteSet = spriteSet;
     }
 
-    public Particle createParticle(BasicParticleType typeIn, ClientWorld worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+    public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
       BoogerParticle dripparticle = new BoogerParticle.Landing(worldIn, x, y, z);
       dripparticle.lifetime = (int) (128.0D / (Math.random() * 0.8D + 0.2D));
       dripparticle.setColor(199/255.0f, 176/255.0f, 134/255.0f);

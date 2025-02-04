@@ -1,15 +1,15 @@
 package noobanidus.mods.carrierbees.entities.ai;
 
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.entity.passive.IFlyingAnimal;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import noobanidus.mods.carrierbees.entities.BeehemothEntity;
 
 import java.util.EnumSet;
 
-import net.minecraft.entity.ai.goal.Goal.Flag;
+import net.minecraft.world.entity.ai.goal.Goal.Flag;
 
 public class BeehemothAIRide extends Goal {
   private BeehemothEntity tameableEntity;
@@ -24,8 +24,8 @@ public class BeehemothAIRide extends Goal {
 
   @Override
   public boolean canUse() {
-    if (tameableEntity.getControllingPassenger() instanceof PlayerEntity && tameableEntity.isSaddled()) {
-      player = (PlayerEntity) tameableEntity.getControllingPassenger();
+    if (tameableEntity.getControllingPassenger() instanceof Player && tameableEntity.isSaddled()) {
+      player = (Player) tameableEntity.getControllingPassenger();
       return true;
     }
     return false;
@@ -44,13 +44,13 @@ public class BeehemothAIRide extends Goal {
     double y = tameableEntity.getY();
     double z = tameableEntity.getZ();
     if (player.zza != 0) {
-      Vector3d lookVec = player.getLookAngle();
+      Vec3 lookVec = player.getLookAngle();
       if (player.zza < 0) {
         lookVec = lookVec.yRot((float) Math.PI);
       }
       x += lookVec.x * 10;
       z += lookVec.z * 10;
-      if (tameableEntity instanceof IFlyingAnimal) {
+      if (tameableEntity instanceof FlyingAnimal) {
         y += lookVec.y * 10;
       }
     }

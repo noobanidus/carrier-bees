@@ -1,25 +1,25 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.IRendersAsItem;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.passive.BeeEntity;
-import net.minecraft.entity.projectile.DamagingProjectileEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.network.IPacket;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.particles.IParticleData;
-import net.minecraft.particles.ItemParticleData;
-import net.minecraft.particles.ParticleTypes;
-import net.minecraft.potion.EffectInstance;
-import net.minecraft.potion.Effects;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.math.EntityRayTraceResult;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.common.registry.IEntityAdditionalSpawnData;
@@ -36,14 +36,14 @@ import java.util.stream.Collectors;
 
 @OnlyIn(
     value = Dist.CLIENT,
-    _interface = IRendersAsItem.class
+    _interface = ItemSupplier.class
 )
-public class HoneyCombEntity extends DamagingProjectileEntity implements IEntityAdditionalSpawnData, IRendersAsItem {
+public class HoneyCombEntity extends AbstractHurtingProjectile implements IEntityAdditionalSpawnData, ItemSupplier {
   private static ItemStack HONEY_COMB = new ItemStack(Items.HONEYCOMB);
 
   @Nullable
-  public EffectInstance getInstance() {
-    return new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 2, ConfigManager.getHoneycombSlow());
+  public MobEffectInstance getInstance() {
+    return new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2, ConfigManager.getHoneycombSlow());
   }
 
   @Override
@@ -55,15 +55,15 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
     }
   }
 
-  public HoneyCombEntity(EntityType<? extends DamagingProjectileEntity> type, LivingEntity parent, double aX, double aY, double aZ, World world) {
+  public HoneyCombEntity(EntityType<? extends AbstractHurtingProjectile> type, LivingEntity parent, double aX, double aY, double aZ, Level world) {
     super(type, parent, aX, aY, aZ, world);
   }
 
-  public HoneyCombEntity(EntityType<? extends HoneyCombEntity> type, World world) {
+  public HoneyCombEntity(EntityType<? extends HoneyCombEntity> type, Level world) {
     super(type, world);
   }
 
-  public HoneyCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, World world) {
+  public HoneyCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
     this(ModEntities.HONEY_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
   }
 
@@ -73,7 +73,7 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
   }
 
   @Override
-  protected IParticleData getTrailParticle() {
+  protected ParticleOptions getTrailParticle() {
     return ParticleTypes.FALLING_HONEY;
   }
 
@@ -83,16 +83,16 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
   }
 
   @Override
-  protected void onHit(RayTraceResult ray) {
+  protected void onHit(HitResult ray) {
     super.onHit(ray);
     if (!level.isClientSide()) {
-      if (ray.getType() == RayTraceResult.Type.ENTITY) {
-        EntityRayTraceResult ray2 = (EntityRayTraceResult) ray;
+      if (ray.getType() == HitResult.Type.ENTITY) {
+        EntityHitResult ray2 = (EntityHitResult) ray;
         Entity entity = ray2.getEntity();
         Entity shootingEntity = this.getOwner();
-        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAppleBee) && !(entity instanceof BeeEntity)) {
+        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAppleBee) && !(entity instanceof Bee)) {
           LivingEntity living = (LivingEntity) ray2.getEntity();
-          EffectInstance instance = getInstance();
+          MobEffectInstance instance = getInstance();
           if (instance != null) {
             living.addEffect(instance);
           }
@@ -109,9 +109,9 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
           double val = ConfigManager.getHoneycombSize();
           List<LivingEntity> list = this.level.getEntities(living, this.getBoundingBox().inflate(val, val, val)).stream().filter(o -> o instanceof LivingEntity).map(o -> (LivingEntity) o).collect(Collectors.toList());
           level.addParticle(ParticleTypes.FALLING_HONEY, living.getX(), living.getY(), living.getZ(), 0, 0, 0);
-          level.playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundCategory.HOSTILE, 1f, 0.5f);
+          level.playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
           for (LivingEntity l : list) {
-            if (l == shootingEntity || l instanceof IAppleBee || l instanceof BeeEntity) {
+            if (l == shootingEntity || l instanceof IAppleBee || l instanceof Bee) {
               continue;
             }
             if (instance != null) {
@@ -131,19 +131,19 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
   }
 
   @Override
-  public IPacket<?> getAddEntityPacket() {
+  public Packet<?> getAddEntityPacket() {
     return NetworkHooks.getEntitySpawningPacket(this);
   }
 
   @Override
-  public void writeSpawnData(PacketBuffer buffer) {
+  public void writeSpawnData(FriendlyByteBuf buffer) {
     buffer.writeDouble(xPower);
     buffer.writeDouble(yPower);
     buffer.writeDouble(zPower);
   }
 
   @Override
-  public void readSpawnData(PacketBuffer additionalData) {
+  public void readSpawnData(FriendlyByteBuf additionalData) {
     xPower = additionalData.readDouble();
     yPower = additionalData.readDouble();
     zPower = additionalData.readDouble();
@@ -154,7 +154,7 @@ public class HoneyCombEntity extends DamagingProjectileEntity implements IEntity
   public void handleEntityEvent(byte id) {
     if (id == 3) {
       for (int i = 0; i < 8; ++i) {
-        this.level.addParticle(new ItemParticleData(ParticleTypes.ITEM, getItem()), false, this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
+        this.level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItem()), false, this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
       }
     } else {
       super.handleEntityEvent(id);

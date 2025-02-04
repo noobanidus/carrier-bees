@@ -1,10 +1,10 @@
 package noobanidus.mods.carrierbees.entities.controller;
 
-import net.minecraft.entity.MobEntity;
-import net.minecraft.entity.ai.controller.MovementController;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.control.MoveControl;
 
-public class PlayerFlyMoveController extends MovementController {
-  public PlayerFlyMoveController(MobEntity p_i1614_1_) {
+public class PlayerFlyMoveController extends MoveControl {
+  public PlayerFlyMoveController(Mob p_i1614_1_) {
     super(p_i1614_1_);
   }
 }

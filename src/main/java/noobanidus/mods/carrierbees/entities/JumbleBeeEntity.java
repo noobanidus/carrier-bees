@@ -1,17 +1,17 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.MobEntity;
-import net.minecraft.entity.ai.attributes.AttributeModifierMap;
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.Level;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.JumbleCombEntity;
 
 public class JumbleBeeEntity extends AppleBeeEntity {
-  public JumbleBeeEntity(EntityType<? extends JumbleBeeEntity> type, World world) {
+  public JumbleBeeEntity(EntityType<? extends JumbleBeeEntity> type, Level world) {
     super(type, world);
   }
 
@@ -23,8 +23,8 @@ public class JumbleBeeEntity extends AppleBeeEntity {
     }
   }
 
-  public static AttributeModifierMap.MutableAttribute createAttributes() {
-    return MobEntity.createMobAttributes().add(Attributes.MAX_HEALTH, 8.0D).add(Attributes.FLYING_SPEED, 0.4).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.FOLLOW_RANGE, 128.0D);
+  public static AttributeSupplier.Builder createAttributes() {
+    return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 8.0D).add(Attributes.FLYING_SPEED, 0.4).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.FOLLOW_RANGE, 128.0D);
   }
 
   static class HoneycombProjectileAttackGoal extends Goal {
@@ -64,7 +64,7 @@ public class JumbleBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

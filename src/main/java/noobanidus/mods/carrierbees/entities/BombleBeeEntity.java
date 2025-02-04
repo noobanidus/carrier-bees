@@ -1,11 +1,11 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.util.DamageSource;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.Constants;
 import noobanidus.mods.carrierbees.entities.projectiles.BombEntity;
 import noobanidus.mods.carrierbees.world.BeeExplosion;
@@ -14,7 +14,7 @@ public class BombleBeeEntity extends AppleBeeEntity {
   private float explosionDamage;
   private float explosionSize;
 
-  public BombleBeeEntity(EntityType<? extends BombleBeeEntity> type, World world) {
+  public BombleBeeEntity(EntityType<? extends BombleBeeEntity> type, Level world) {
     super(type, world);
   }
 
@@ -25,14 +25,14 @@ public class BombleBeeEntity extends AppleBeeEntity {
   }
 
   @Override
-  public void addAdditionalSaveData(CompoundNBT tag) {
+  public void addAdditionalSaveData(CompoundTag tag) {
     super.addAdditionalSaveData(tag);
     tag.putFloat("explosionSize", explosionSize);
     tag.putFloat("explosionDamage", explosionDamage);
   }
 
   @Override
-  public void readAdditionalSaveData(CompoundNBT tag) {
+  public void readAdditionalSaveData(CompoundTag tag) {
     super.readAdditionalSaveData(tag);
     if (tag.contains("explosionSize", Constants.NBT.TAG_INT)) {
       explosionSize = (float) tag.getInt("explosionSize");
@@ -93,7 +93,7 @@ public class BombleBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

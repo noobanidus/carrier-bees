@@ -2,55 +2,55 @@ package noobanidus.mods.carrierbees.client.model;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.renderer.entity.model.AgeableModel;
-import net.minecraft.client.renderer.entity.model.ModelUtils;
-import net.minecraft.client.renderer.model.ModelRenderer;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.model.ModelUtils;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
 
 @OnlyIn(Dist.CLIENT)
 public class CarrierBeeModel<T extends AppleBeeEntity> extends BodyModel<T> {
-  private final ModelRenderer torso;
-  private final ModelRenderer rightWing;
-  private final ModelRenderer leftWing;
-  private final ModelRenderer frontLegs;
-  private final ModelRenderer middleLegs;
-  private final ModelRenderer backLegs;
-  private final ModelRenderer stinger;
-  private final ModelRenderer leftAntenna;
-  private final ModelRenderer rightAntenna;
+  private final ModelPart torso;
+  private final ModelPart rightWing;
+  private final ModelPart leftWing;
+  private final ModelPart frontLegs;
+  private final ModelPart middleLegs;
+  private final ModelPart backLegs;
+  private final ModelPart stinger;
+  private final ModelPart leftAntenna;
+  private final ModelPart rightAntenna;
   private float bodyPitch;
 
   public CarrierBeeModel() {
     super(false, 24.0F, 0.0F);
     this.texWidth = 64;
     this.texHeight = 64;
-    this.body = new ModelRenderer(this);
+    this.body = new ModelPart(this);
     this.body.setPos(0.0F, 19.0F, 0.0F);
-    this.torso = new ModelRenderer(this, 0, 0);
+    this.torso = new ModelPart(this, 0, 0);
     this.torso.setPos(0.0F, 0.0F, 0.0F);
     this.body.addChild(this.torso);
     this.torso.addBox(-3.5F, -4.0F, -5.0F, 7.0F, 7.0F, 10.0F, 0.0F);
-    this.stinger = new ModelRenderer(this, 26, 7);
+    this.stinger = new ModelPart(this, 26, 7);
     this.stinger.addBox(0.0F, -1.0F, 5.0F, 0.0F, 1.0F, 2.0F, 0.0F);
     this.torso.addChild(this.stinger);
-    this.leftAntenna = new ModelRenderer(this, 2, 0);
+    this.leftAntenna = new ModelPart(this, 2, 0);
     this.leftAntenna.setPos(0.0F, -2.0F, -5.0F);
     this.leftAntenna.addBox(1.5F, -2.0F, -3.0F, 1.0F, 2.0F, 3.0F, 0.0F);
-    this.rightAntenna = new ModelRenderer(this, 2, 3);
+    this.rightAntenna = new ModelPart(this, 2, 3);
     this.rightAntenna.setPos(0.0F, -2.0F, -5.0F);
     this.rightAntenna.addBox(-2.5F, -2.0F, -3.0F, 1.0F, 2.0F, 3.0F, 0.0F);
     this.torso.addChild(this.leftAntenna);
     this.torso.addChild(this.rightAntenna);
-    this.rightWing = new ModelRenderer(this, 0, 18);
+    this.rightWing = new ModelPart(this, 0, 18);
     this.rightWing.setPos(-1.5F, -4.0F, -3.0F);
     this.rightWing.xRot = 0.0F;
     this.rightWing.yRot = -0.2618F;
     this.rightWing.zRot = 0.0F;
     this.body.addChild(this.rightWing);
     this.rightWing.addBox(-9.0F, 0.0F, 0.0F, 9.0F, 0.0F, 6.0F, 0.001F);
-    this.leftWing = new ModelRenderer(this, 0, 18);
+    this.leftWing = new ModelPart(this, 0, 18);
     this.leftWing.setPos(1.5F, -4.0F, -3.0F);
     this.leftWing.xRot = 0.0F;
     this.leftWing.yRot = 0.2618F;
@@ -58,15 +58,15 @@ public class CarrierBeeModel<T extends AppleBeeEntity> extends BodyModel<T> {
     this.leftWing.mirror = true;
     this.body.addChild(this.leftWing);
     this.leftWing.addBox(0.0F, 0.0F, 0.0F, 9.0F, 0.0F, 6.0F, 0.001F);
-    this.frontLegs = new ModelRenderer(this);
+    this.frontLegs = new ModelPart(this);
     this.frontLegs.setPos(1.5F, 3.0F, -2.0F);
     this.body.addChild(this.frontLegs);
     this.frontLegs.addBox("frontLegBox", -5.0F, 0.0F, 0.0F, 7, 2, 0, 0.0F, 26, 1);
-    this.middleLegs = new ModelRenderer(this);
+    this.middleLegs = new ModelPart(this);
     this.middleLegs.setPos(1.5F, 3.0F, 0.0F);
     this.body.addChild(this.middleLegs);
     this.middleLegs.addBox("midLegBox", -5.0F, 0.0F, 0.0F, 7, 2, 0, 0.0F, 26, 3);
-    this.backLegs = new ModelRenderer(this);
+    this.backLegs = new ModelPart(this);
     this.backLegs.setPos(1.5F, 3.0F, 2.0F);
     this.body.addChild(this.backLegs);
     this.backLegs.addBox("backLegBox", -5.0F, 0.0F, 0.0F, 7, 2, 0, 0.0F, 26, 5);
@@ -100,7 +100,7 @@ public class CarrierBeeModel<T extends AppleBeeEntity> extends BodyModel<T> {
     } else {
       v1 = ageInTicks * 2.1F;
       this.rightWing.yRot = 0.0F;
-      this.rightWing.zRot = MathHelper.cos(v1) * 3.1415927F * 0.15F;
+      this.rightWing.zRot = Mth.cos(v1) * 3.1415927F * 0.15F;
       this.leftWing.xRot = this.rightWing.xRot;
       this.leftWing.yRot = this.rightWing.yRot;
       this.leftWing.zRot = -this.rightWing.zRot;
@@ -117,13 +117,13 @@ public class CarrierBeeModel<T extends AppleBeeEntity> extends BodyModel<T> {
       this.body.yRot = 0.0F;
       this.body.zRot = 0.0F;
       if (!onGround) {
-        float f1 = MathHelper.cos(ageInTicks * 0.18F);
+        float f1 = Mth.cos(ageInTicks * 0.18F);
         this.body.xRot = 0.1F + f1 * (float) Math.PI * 0.025F;
         this.leftAntenna.xRot = f1 * (float) Math.PI * 0.03F;
         this.rightAntenna.xRot = f1 * (float) Math.PI * 0.03F;
         this.frontLegs.xRot = -f1 * (float) Math.PI * 0.1F + ((float) Math.PI / 8F);
         this.backLegs.xRot = -f1 * (float) Math.PI * 0.05F + ((float) Math.PI / 4F);
-        this.body.y = 19.0F - MathHelper.cos(ageInTicks * 0.18F) * 0.9F;
+        this.body.y = 19.0F - Mth.cos(ageInTicks * 0.18F) * 0.9F;
       }
     }
 
@@ -133,12 +133,12 @@ public class CarrierBeeModel<T extends AppleBeeEntity> extends BodyModel<T> {
   }
 
   @Override
-  protected Iterable<ModelRenderer> headParts() {
+  protected Iterable<ModelPart> headParts() {
     return ImmutableList.of();
   }
 
   @Override
-  protected Iterable<ModelRenderer> bodyParts() {
+  protected Iterable<ModelPart> bodyParts() {
     return ImmutableList.of(this.body);
   }
 }

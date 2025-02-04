@@ -1,22 +1,22 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.IRendersAsItem;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.passive.BeeEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.particles.ParticleTypes;
-import net.minecraft.potion.EffectInstance;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.math.BlockRayTraceResult;
-import net.minecraft.util.math.EntityRayTraceResult;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.util.math.shapes.VoxelShape;
-import net.minecraft.world.World;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.config.ConfigManager;
@@ -31,16 +31,16 @@ import java.util.stream.Collectors;
 
 @OnlyIn(
     value = Dist.CLIENT,
-    _interface = IRendersAsItem.class
+    _interface = ItemSupplier.class
 )
 public class ThimbleCombEntity extends HoneyCombEntity {
   private static ItemStack THIMBLE_COMB = ItemStack.EMPTY;
 
-  public ThimbleCombEntity(EntityType<? extends ThimbleCombEntity> type, World world) {
+  public ThimbleCombEntity(EntityType<? extends ThimbleCombEntity> type, Level world) {
     super(type, world);
   }
 
-  public ThimbleCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, World world) {
+  public ThimbleCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
     super(ModEntities.THIMBLE_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
   }
 
@@ -53,19 +53,19 @@ public class ThimbleCombEntity extends HoneyCombEntity {
   }
 
   @Override
-  protected void onHit(RayTraceResult ray) {
-    RayTraceResult.Type raytraceresult$type = ray.getType();
-    if (raytraceresult$type == RayTraceResult.Type.ENTITY) {
-      this.onHitEntity((EntityRayTraceResult) ray);
-    } else if (raytraceresult$type == RayTraceResult.Type.BLOCK) {
-      this.onHitBlock((BlockRayTraceResult) ray);
+  protected void onHit(HitResult ray) {
+    HitResult.Type raytraceresult$type = ray.getType();
+    if (raytraceresult$type == HitResult.Type.ENTITY) {
+      this.onHitEntity((EntityHitResult) ray);
+    } else if (raytraceresult$type == HitResult.Type.BLOCK) {
+      this.onHitBlock((BlockHitResult) ray);
     }
     if (!level.isClientSide()) {
-      if (ray.getType() == RayTraceResult.Type.ENTITY) {
-        EntityRayTraceResult ray2 = (EntityRayTraceResult) ray;
+      if (ray.getType() == HitResult.Type.ENTITY) {
+        EntityHitResult ray2 = (EntityHitResult) ray;
         Entity entity = ray2.getEntity();
         Entity shootingEntity = this.getOwner();
-        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAppleBee) && !(entity instanceof BeeEntity)) {
+        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAppleBee) && !(entity instanceof Bee)) {
           LivingEntity living = (LivingEntity) ray2.getEntity();
           DamageSource source;
           if (shootingEntity instanceof LivingEntity) {
@@ -82,9 +82,9 @@ public class ThimbleCombEntity extends HoneyCombEntity {
           double val = ConfigManager.getHoneycombSize();
           List<LivingEntity> list = this.level.getEntities(living, this.getBoundingBox().inflate(val, val, val)).stream().filter(o -> o instanceof LivingEntity).map(o -> (LivingEntity) o).collect(Collectors.toList());
           level.addParticle(ParticleTypes.FALLING_HONEY, living.getX(), living.getY(), living.getZ(), 0, 0, 0);
-          level.playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundCategory.HOSTILE, 1f, 0.5f);
+          level.playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
           for (LivingEntity l : list) {
-            if (l == shootingEntity || l instanceof AppleBeeEntity || l instanceof BeeEntity) {
+            if (l == shootingEntity || l instanceof AppleBeeEntity || l instanceof Bee) {
               continue;
             }
             state = entity.level.getBlockState(entity.blockPosition());
@@ -104,7 +104,7 @@ public class ThimbleCombEntity extends HoneyCombEntity {
   }
 
   @Override
-  public EffectInstance getInstance() {
+  public MobEffectInstance getInstance() {
     return null;
   }
 }

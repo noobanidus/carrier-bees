@@ -1,15 +1,15 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
 import net.minecraft.entity.*;
-import net.minecraft.item.ItemStack;
-import net.minecraft.particles.IParticleData;
-import net.minecraft.potion.EffectInstance;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.BlockRayTraceResult;
-import net.minecraft.util.math.EntityRayTraceResult;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.world.World;
-import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.entities.BoogerBeeEntity;
@@ -17,18 +17,24 @@ import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
 import noobanidus.mods.carrierbees.init.ModParticles;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+
 @OnlyIn(
     value = Dist.CLIENT,
-    _interface = IRendersAsItem.class
+    _interface = ItemSupplier.class
 )
 public class GenericCombEntity extends HoneyCombEntity {
   private static ItemStack GENERIC_COMB = ItemStack.EMPTY;
 
-  public GenericCombEntity(EntityType<? extends GenericCombEntity> type, World world) {
+  public GenericCombEntity(EntityType<? extends GenericCombEntity> type, Level world) {
     super(type, world);
   }
 
-  public GenericCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, World world) {
+  public GenericCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
     super(ModEntities.GENERIC_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
   }
 
@@ -41,23 +47,23 @@ public class GenericCombEntity extends HoneyCombEntity {
   }
 
   @Override
-  public EffectInstance getInstance() {
+  public MobEffectInstance getInstance() {
     return null;
   }
 
   @Override
-  protected IParticleData getTrailParticle() {
+  protected ParticleOptions getTrailParticle() {
     return ModParticles.FALLING_BOOGER.get();
   }
 
   @Override
-  protected void onHit(RayTraceResult ray) {
+  protected void onHit(HitResult ray) {
     if (!level.isClientSide) {
       BlockPos position;
-      if (ray.getType() == RayTraceResult.Type.ENTITY) {
-        position = ((EntityRayTraceResult) ray).getEntity().blockPosition();
-      } else if (ray.getType() == RayTraceResult.Type.BLOCK) {
-        position = ((BlockRayTraceResult) ray).getBlockPos();
+      if (ray.getType() == HitResult.Type.ENTITY) {
+        position = ((EntityHitResult) ray).getEntity().blockPosition();
+      } else if (ray.getType() == HitResult.Type.BLOCK) {
+        position = ((BlockHitResult) ray).getBlockPos();
       } else {
         return;
       }
@@ -75,11 +81,11 @@ public class GenericCombEntity extends HoneyCombEntity {
         return;
       }
 
-      Entity bee = ModEntities.BOOGER_BEE.get().spawn((ServerWorld) level, null, null, position, SpawnReason.COMMAND, true, false);
+      Entity bee = ModEntities.BOOGER_BEE.get().spawn((ServerLevel) level, null, null, position, MobSpawnType.COMMAND, true, false);
       Entity parent = getOwner();
       if (bee != null && parent != null) {
-        for (EffectInstance instance : ((LivingEntity)parent).getActiveEffects()) {
-          EffectInstance copy = new EffectInstance(instance.getEffect(), instance.getDuration(), instance.getAmplifier(), instance.isAmbient(), instance.isVisible());
+        for (MobEffectInstance instance : ((LivingEntity)parent).getActiveEffects()) {
+          MobEffectInstance copy = new MobEffectInstance(instance.getEffect(), instance.getDuration(), instance.getAmplifier(), instance.isAmbient(), instance.isVisible());
           ((LivingEntity)bee).addEffect(copy);
         }
       }

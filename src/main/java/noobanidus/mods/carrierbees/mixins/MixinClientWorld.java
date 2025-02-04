@@ -1,8 +1,8 @@
 package noobanidus.mods.carrierbees.mixins;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.Entity;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.entity.Entity;
 import noobanidus.mods.carrierbees.client.sound.*;
 import noobanidus.mods.carrierbees.entities.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ClientWorld.class)
+@Mixin(ClientLevel.class)
 public class MixinClientWorld {
   @Inject(method = "Lnet/minecraft/client/world/ClientWorld;addEntity(ILnet/minecraft/entity/Entity;)V", at = @At(value = "RETURN"))
   private void beeHandleSpawnMob(int entityIdIn, Entity entityToSpawn, CallbackInfo info) {

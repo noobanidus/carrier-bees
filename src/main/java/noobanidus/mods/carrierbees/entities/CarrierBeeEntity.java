@@ -1,13 +1,13 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.nbt.ListNBT;
-import net.minecraft.potion.Effect;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.registries.ForgeRegistries;
 import noobanidus.mods.carrierbees.CarrierBees;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public class CarrierBeeEntity extends AppleBeeEntity {
   private List<EffectBuilder> effects = new ArrayList<>();
 
-  public CarrierBeeEntity(EntityType<? extends CarrierBeeEntity> type, World world) {
+  public CarrierBeeEntity(EntityType<? extends CarrierBeeEntity> type, Level world) {
     super(type, world);
   }
 
@@ -35,26 +35,26 @@ public class CarrierBeeEntity extends AppleBeeEntity {
   }
 
   @Override
-  public void addAdditionalSaveData(CompoundNBT tag) {
+  public void addAdditionalSaveData(CompoundTag tag) {
     super.addAdditionalSaveData(tag);
     if (!effects.isEmpty()) {
-      ListNBT list = new ListNBT();
+      ListTag list = new ListTag();
       list.addAll(effects.stream().map(EffectBuilder::asTag).collect(Collectors.toList()));
       tag.put("effects", list);
     }
   }
 
   @Override
-  public void readAdditionalSaveData(CompoundNBT tag) {
+  public void readAdditionalSaveData(CompoundTag tag) {
     super.readAdditionalSaveData(tag);
     effects.clear();
     if (tag.contains("effects", Constants.NBT.TAG_LIST)) {
-      ListNBT listEffects = tag.getList("effects", Constants.NBT.TAG_COMPOUND);
+      ListTag listEffects = tag.getList("effects", Constants.NBT.TAG_COMPOUND);
       for (int i = 0; i < listEffects.size(); i++) {
-        CompoundNBT thisTag = listEffects.getCompound(i);
+        CompoundTag thisTag = listEffects.getCompound(i);
         if (thisTag.contains("d", Constants.NBT.TAG_INT) && thisTag.contains("n", Constants.NBT.TAG_STRING) && thisTag.contains("a", Constants.NBT.TAG_INT)) {
           ResourceLocation rl = new ResourceLocation(thisTag.getString("n"));
-          Effect e = ForgeRegistries.POTIONS.getValue(rl);
+          MobEffect e = ForgeRegistries.POTIONS.getValue(rl);
           if (e == null) {
             CarrierBees.LOG.error("Invalid effect name: '" + rl.toString() + "', full tag: " + thisTag.toString());
           } else {
@@ -106,7 +106,7 @@ public class CarrierBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

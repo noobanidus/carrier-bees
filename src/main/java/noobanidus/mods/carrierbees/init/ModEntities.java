@@ -2,13 +2,13 @@ package noobanidus.mods.carrierbees.init;
 
 import com.tterrag.registrate.util.LazySpawnEggItem;
 import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.entity.EntityClassification;
-import net.minecraft.entity.EntityType;
-import net.minecraft.item.Items;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Items;
 import net.minecraft.loot.*;
-import net.minecraft.loot.functions.LootingEnchantBonus;
-import net.minecraft.loot.functions.SetCount;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.resources.ResourceLocation;
 import noobanidus.mods.carrierbees.entities.*;
 import noobanidus.mods.carrierbees.entities.projectiles.*;
 
@@ -17,167 +17,173 @@ import java.util.List;
 
 import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
 
+import net.minecraft.world.level.storage.loot.ConstantIntValue;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.RandomValueBounds;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+
 public class ModEntities {
-  public static RegistryEntry<EntityType<CarrierBeeEntity>> CARRIER_BEE = REGISTRATE.entity("carrier_bee", CarrierBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<CarrierBeeEntity>> CARRIER_BEE = REGISTRATE.entity("carrier_bee", CarrierBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(Items.HONEYCOMB)
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(Items.HONEYCOMB)
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<FumbleBeeEntity>> FUMBLE_BEE = REGISTRATE.entity("fumble_bee", FumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<FumbleBeeEntity>> FUMBLE_BEE = REGISTRATE.entity("fumble_bee", FumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.FUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.FUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<BombleBeeEntity>> BOMBLE_BEE = REGISTRATE.entity("bomble_bee", BombleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<BombleBeeEntity>> BOMBLE_BEE = REGISTRATE.entity("bomble_bee", BombleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(1.0F, 0.9F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.BOMBYCOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.BOMBYCOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<StumbleBeeEntity>> STUMBLE_BEE = REGISTRATE.entity("stumble_bee", StumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<StumbleBeeEntity>> STUMBLE_BEE = REGISTRATE.entity("stumble_bee", StumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.STUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.STUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<CrumbleBeeEntity>> CRUMBLE_BEE = REGISTRATE.entity("crumble_bee", CrumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<CrumbleBeeEntity>> CRUMBLE_BEE = REGISTRATE.entity("crumble_bee", CrumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(1.3F, 1.2F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.CRUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.CRUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<DrumbleBeeEntity>> DRUMBLE_BEE = REGISTRATE.entity("drumble_bee", DrumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<DrumbleBeeEntity>> DRUMBLE_BEE = REGISTRATE.entity("drumble_bee", DrumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(2.F, 2F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.DRUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.DRUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<TumbleBeeEntity>> TUMBLE_BEE = REGISTRATE.entity("tumble_bee", TumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<TumbleBeeEntity>> TUMBLE_BEE = REGISTRATE.entity("tumble_bee", TumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.TUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.TUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<ThimbleBeeEntity>> THIMBLE_BEE = REGISTRATE.entity("thimble_bee", ThimbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<ThimbleBeeEntity>> THIMBLE_BEE = REGISTRATE.entity("thimble_bee", ThimbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.45F, 0.35F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.THIMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.THIMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<JumbleBeeEntity>> JUMBLE_BEE = REGISTRATE.entity("jumble_bee", JumbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<JumbleBeeEntity>> JUMBLE_BEE = REGISTRATE.entity("jumble_bee", JumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.JUMBLECOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.JUMBLECOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<GenericBeeEntity>> GENERIC_BEE = REGISTRATE.entity("generic_bee", GenericBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<GenericBeeEntity>> GENERIC_BEE = REGISTRATE.entity("generic_bee", GenericBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.GENERICCOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.GENERICCOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<BoogerBeeEntity>> BOOGER_BEE = REGISTRATE.entity("booger_bee", BoogerBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<BoogerBeeEntity>> BOOGER_BEE = REGISTRATE.entity("booger_bee", BoogerBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.45F, 0.35F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
-                  .add(ItemLootEntry.lootTableItem(ModItems.BOOGERCOMB.get())
-                      .apply(SetCount.setCount(RandomValueRange.between(0, 1)))
-                      .apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0, 3)))
+                  .add(LootItem.lootTableItem(ModItems.BOOGERCOMB.get())
+                      .apply(SetItemCountFunction.setCount(RandomValueBounds.between(0, 1)))
+                      .apply(LootingEnchantFunction.lootingMultiplier(RandomValueBounds.between(0, 3)))
                   )
-                  .setRolls(ConstantRange.exactly(1))
+                  .setRolls(ConstantIntValue.exactly(1))
               )
           )
       )
       .register();
 
-  public static RegistryEntry<EntityType<BeehemothEntity>> BEEHEMOTH = REGISTRATE.entity("beehemoth", BeehemothEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<BeehemothEntity>> BEEHEMOTH = REGISTRATE.entity("beehemoth", BeehemothEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(1.2f, 1.2f))
       .loot((p, e) -> p.add(e, LootTable.lootTable()))
       .register();
 
-  public static RegistryEntry<EntityType<DrabbleBeeEntity>> DRABBLE_BEE = REGISTRATE.entity("drabble_bee", DrabbleBeeEntity::new, EntityClassification.CREATURE)
+  public static RegistryEntry<EntityType<DrabbleBeeEntity>> DRABBLE_BEE = REGISTRATE.entity("drabble_bee", DrabbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()))
       .register();
@@ -210,51 +216,51 @@ public class ModEntities {
 
   public static RegistryEntry<LazySpawnEggItem<DrabbleBeeEntity>> DRABBLE_BEE_EGG = REGISTRATE.item("drabble_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(DRABBLE_BEE, 0x4bc1d1, 0xe33e14, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
 
-  public static RegistryEntry<EntityType<HoneyCombEntity>> HONEY_COMB_PROJECTILE = REGISTRATE.<HoneyCombEntity>entity("honey_comb_projectile", HoneyCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<HoneyCombEntity>> HONEY_COMB_PROJECTILE = REGISTRATE.<HoneyCombEntity>entity("honey_comb_projectile", HoneyCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<BombEntity>> BOMB_PROJECTILE = REGISTRATE.<BombEntity>entity("bomb_projectile", BombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<BombEntity>> BOMB_PROJECTILE = REGISTRATE.<BombEntity>entity("bomb_projectile", BombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<FumbleCombEntity>> FUMBLE_COMB_PROJECTILE = REGISTRATE.<FumbleCombEntity>entity("fumble_comb_entity", FumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<FumbleCombEntity>> FUMBLE_COMB_PROJECTILE = REGISTRATE.<FumbleCombEntity>entity("fumble_comb_entity", FumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<StumbleCombEntity>> STUMBLE_COMB_PROJECTILE = REGISTRATE.<StumbleCombEntity>entity("stumble_comb_entity", StumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<StumbleCombEntity>> STUMBLE_COMB_PROJECTILE = REGISTRATE.<StumbleCombEntity>entity("stumble_comb_entity", StumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<CrumbleCombEntity>> CRUMBLE_COMB_PROJECTILE = REGISTRATE.<CrumbleCombEntity>entity("crumble_comb_entity", CrumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<CrumbleCombEntity>> CRUMBLE_COMB_PROJECTILE = REGISTRATE.<CrumbleCombEntity>entity("crumble_comb_entity", CrumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<DrumbleCombEntity>> DRUMBLE_COMB_PROJECTILE = REGISTRATE.<DrumbleCombEntity>entity("drumble_comb_entity", DrumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<DrumbleCombEntity>> DRUMBLE_COMB_PROJECTILE = REGISTRATE.<DrumbleCombEntity>entity("drumble_comb_entity", DrumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<TumbleCombEntity>> TUMBLE_COMB_PROJECTILE = REGISTRATE.<TumbleCombEntity>entity("tumble_comb_entity", TumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<TumbleCombEntity>> TUMBLE_COMB_PROJECTILE = REGISTRATE.<TumbleCombEntity>entity("tumble_comb_entity", TumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<ThimbleCombEntity>> THIMBLE_COMB_PROJECTILE = REGISTRATE.<ThimbleCombEntity>entity("thimble_comb_entity", ThimbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<ThimbleCombEntity>> THIMBLE_COMB_PROJECTILE = REGISTRATE.<ThimbleCombEntity>entity("thimble_comb_entity", ThimbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<JumbleCombEntity>> JUMBLE_COMB_PROJECTILE = REGISTRATE.<JumbleCombEntity>entity("jumble_comb_entity", JumbleCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<JumbleCombEntity>> JUMBLE_COMB_PROJECTILE = REGISTRATE.<JumbleCombEntity>entity("jumble_comb_entity", JumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<GenericCombEntity>> GENERIC_COMB_PROJECTILE = REGISTRATE.<GenericCombEntity>entity("generic_comb_entity", GenericCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<GenericCombEntity>> GENERIC_COMB_PROJECTILE = REGISTRATE.<GenericCombEntity>entity("generic_comb_entity", GenericCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<BucketEntity>> BUCKET_PROJECTILE = REGISTRATE.<BucketEntity>entity("bucket_entity", BucketEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<BucketEntity>> BUCKET_PROJECTILE = REGISTRATE.<BucketEntity>entity("bucket_entity", BucketEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 
-  public static RegistryEntry<EntityType<BoogerCombEntity>> BOOGER_COMB_PROJECTILE = REGISTRATE.<BoogerCombEntity>entity("booger_comb_entity", BoogerCombEntity::new, EntityClassification.MISC)
+  public static RegistryEntry<EntityType<BoogerCombEntity>> BOOGER_COMB_PROJECTILE = REGISTRATE.<BoogerCombEntity>entity("booger_comb_entity", BoogerCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
 

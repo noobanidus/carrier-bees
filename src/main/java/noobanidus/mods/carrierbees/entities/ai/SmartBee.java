@@ -1,20 +1,20 @@
 package noobanidus.mods.carrierbees.entities.ai;
 
-import net.minecraft.entity.MobEntity;
-import net.minecraft.pathfinding.Path;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.gen.Heightmap;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
 
 public class SmartBee {
-  public static CachedPathHolder smartBee(MobEntity beeEntity, CachedPathHolder cachedPathHolder) {
+  public static CachedPathHolder smartBee(Mob beeEntity, CachedPathHolder cachedPathHolder) {
     if (cachedPathHolder == null || cachedPathHolder.pathTimer > 50 || cachedPathHolder.cachedPath == null ||
         (beeEntity.getDeltaMovement().length() <= 0.05d && cachedPathHolder.pathTimer > 5) ||
         beeEntity.blockPosition().distManhattan(cachedPathHolder.cachedPath.getTarget()) <= 4) {
-      BlockPos.Mutable mutable = new BlockPos.Mutable();
-      World world = beeEntity.level;
+      BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+      Level world = beeEntity.level;
 
       boolean targeting = beeEntity.getTarget() != null;
       boolean noSnipe = beeEntity instanceof AppleBeeEntity && ((AppleBeeEntity) beeEntity).noSnipe();
@@ -35,7 +35,7 @@ public class SmartBee {
               world.random.nextInt(rand1) - rand2
           );
 
-          int height = world.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, mutable.getX(), mutable.getZ());
+          int height = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutable.getX(), mutable.getZ());
           if (mutable.getY() <= 2 || height == 0) {
             mutable.setY(Math.max((int) beeEntity.getX(), 2));
             continue;

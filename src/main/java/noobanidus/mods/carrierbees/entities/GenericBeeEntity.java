@@ -1,17 +1,17 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.SoundEvent;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.Level;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.GenericCombEntity;
 import noobanidus.mods.carrierbees.init.ModSounds;
 
 public class GenericBeeEntity extends AppleBeeEntity {
-  public GenericBeeEntity(EntityType<? extends GenericBeeEntity> type, World world) {
+  public GenericBeeEntity(EntityType<? extends GenericBeeEntity> type, Level world) {
     super(type, world);
   }
 
@@ -60,7 +60,7 @@ public class GenericBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

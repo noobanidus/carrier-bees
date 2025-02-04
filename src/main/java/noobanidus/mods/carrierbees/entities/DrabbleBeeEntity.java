@@ -1,39 +1,39 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.entity.*;
-import net.minecraft.entity.ai.RandomPositionGenerator;
-import net.minecraft.entity.ai.attributes.AttributeModifierMap;
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.controller.FlyingMovementController;
-import net.minecraft.entity.ai.controller.LookController;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.entity.ai.goal.SwimGoal;
-import net.minecraft.entity.passive.AnimalEntity;
-import net.minecraft.entity.passive.IFlyingAnimal;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.datasync.DataParameter;
-import net.minecraft.network.datasync.DataSerializers;
-import net.minecraft.network.datasync.EntityDataManager;
-import net.minecraft.pathfinding.FlyingPathNavigator;
-import net.minecraft.pathfinding.PathNavigator;
-import net.minecraft.pathfinding.PathNodeType;
-import net.minecraft.tags.ITag;
+import net.minecraft.world.entity.ai.util.RandomPos;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.tags.Tag;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.Direction;
-import net.minecraft.util.SoundEvent;
-import net.minecraft.util.SoundEvents;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.vector.Vector3d;
-import net.minecraft.world.IWorldReader;
-import net.minecraft.world.World;
-import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.config.ConfigManager;
@@ -45,23 +45,31 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAppleBee {
-  private static final DataParameter<Byte> DATA_FLAGS_ID = EntityDataManager.defineId(DrabbleBeeEntity.class, DataSerializers.BYTE);
+import net.minecraft.world.entity.AgableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.Pose;
+
+public class DrabbleBeeEntity extends Animal implements FlyingAnimal, IAppleBee {
+  private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(DrabbleBeeEntity.class, EntityDataSerializers.BYTE);
   private float rollAmount;
   private float rollAmountO;
   private BlockPos target = null;
   private int ttl = -1;
 
-  public static AxisAlignedBB FIRE_SEARCH = new AxisAlignedBB(-10, -10, -10, 11, 11, 11);
+  public static AABB FIRE_SEARCH = new AABB(-10, -10, -10, 11, 11, 11);
 
-  public DrabbleBeeEntity(EntityType<? extends DrabbleBeeEntity> type, World worldIn) {
+  public DrabbleBeeEntity(EntityType<? extends DrabbleBeeEntity> type, Level worldIn) {
     super(type, worldIn);
-    this.moveControl = new FlyingMovementController(this, 20, true);
+    this.moveControl = new FlyingMoveControl(this, 20, true);
     this.lookControl = new DrabbleBeeEntity.BeeLookController(this);
-    this.setPathfindingMalus(PathNodeType.WATER, -1.0F);
-    this.setPathfindingMalus(PathNodeType.WATER_BORDER, 16.0F);
-    this.setPathfindingMalus(PathNodeType.COCOA, -1.0F);
-    this.setPathfindingMalus(PathNodeType.FENCE, -1.0F);
+    this.setPathfindingMalus(BlockPathTypes.WATER, -1.0F);
+    this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 16.0F);
+    this.setPathfindingMalus(BlockPathTypes.COCOA, -1.0F);
+    this.setPathfindingMalus(BlockPathTypes.FENCE, -1.0F);
   }
 
   public void setTTL (int ttl) {
@@ -75,7 +83,7 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
   }
 
   @Override
-  public float getWalkTargetValue(BlockPos pos, IWorldReader worldIn) {
+  public float getWalkTargetValue(BlockPos pos, LevelReader worldIn) {
     return worldIn.getBlockState(pos).isAir() ? 10.0F : 0.0F;
   }
 
@@ -83,18 +91,18 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
   protected void registerGoals() {
     this.goalSelector.addGoal(1, new DrabbleBeeEntity.FireFightingGoal(this));
     this.goalSelector.addGoal(8, new DrabbleBeeEntity.WanderGoal());
-    this.goalSelector.addGoal(9, new SwimGoal(this));
+    this.goalSelector.addGoal(9, new FloatGoal(this));
     this.targetSelector.addGoal(0, new DrabbleBeeEntity.TargetFireGoal(this));
   }
 
   @Override
-  public void addAdditionalSaveData(CompoundNBT compound) {
+  public void addAdditionalSaveData(CompoundTag compound) {
     super.addAdditionalSaveData(compound);
     compound.putInt("ttl", this.ttl);
   }
 
   @Override
-  public void readAdditionalSaveData(CompoundNBT compound) {
+  public void readAdditionalSaveData(CompoundTag compound) {
     super.readAdditionalSaveData(compound);
     if (compound.contains("ttl")) {
       setTTL(compound.getInt("ttl"));
@@ -140,7 +148,7 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
 
   @OnlyIn(Dist.CLIENT)
   public float getBodyPitch(float p_226455_1_) {
-    return MathHelper.lerp(p_226455_1_, this.rollAmountO, this.rollAmount);
+    return Mth.lerp(p_226455_1_, this.rollAmountO, this.rollAmount);
   }
 
   private void updateBodyPitch() {
@@ -196,13 +204,13 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
     return (this.entityData.get(DATA_FLAGS_ID) & flagId) != 0;
   }
 
-  public static AttributeModifierMap.MutableAttribute attr() {
-    return MobEntity.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.FLYING_SPEED, (double) 0.6F).add(Attributes.MOVEMENT_SPEED, (double) 0.3F).add(Attributes.ATTACK_DAMAGE, 2.0D).add(Attributes.FOLLOW_RANGE, 48.0D);
+  public static AttributeSupplier.Builder attr() {
+    return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.FLYING_SPEED, (double) 0.6F).add(Attributes.MOVEMENT_SPEED, (double) 0.3F).add(Attributes.ATTACK_DAMAGE, 2.0D).add(Attributes.FOLLOW_RANGE, 48.0D);
   }
 
   @Override
-  protected PathNavigator createNavigation(World worldIn) {
-    FlyingPathNavigator flyingpathnavigator = new FlyingPathNavigator(this, worldIn) {
+  protected PathNavigation createNavigation(Level worldIn) {
+    FlyingPathNavigation flyingpathnavigator = new FlyingPathNavigation(this, worldIn) {
       @Override
       public boolean isStableDestination(BlockPos pos) {
         return !this.level.getBlockState(pos.below()).isAir();
@@ -248,12 +256,12 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
   }
 
   @Override
-  public DrabbleBeeEntity getBreedOffspring(ServerWorld p_241840_1_, AgeableEntity p_241840_2_) {
+  public DrabbleBeeEntity getBreedOffspring(ServerLevel p_241840_1_, AgableMob p_241840_2_) {
     return null;
   }
 
   @Override
-  protected float getStandingEyeHeight(Pose poseIn, EntitySize sizeIn) {
+  protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
     return this.isBaby() ? sizeIn.height * 0.5F : sizeIn.height * 0.5F;
   }
 
@@ -288,19 +296,19 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
   }
 
   @Override
-  public CreatureAttribute getMobType() {
-    return CreatureAttribute.ARTHROPOD;
+  public MobType getMobType() {
+    return MobType.ARTHROPOD;
   }
 
   @Override
-  protected void jumpInLiquid(ITag<Fluid> fluidTag) {
+  protected void jumpInLiquid(Tag<Fluid> fluidTag) {
     this.setDeltaMovement(this.getDeltaMovement().add(0.0D, 0.01D, 0.0D));
   }
 
   @Override
   @OnlyIn(Dist.CLIENT)
-  public Vector3d getLeashOffset() {
-    return new Vector3d(0.0D, (double) (0.5F * this.getEyeHeight()), (double) (this.getBbWidth() * 0.2F));
+  public Vec3 getLeashOffset() {
+    return new Vec3(0.0D, (double) (0.5F * this.getEyeHeight()), (double) (this.getBbWidth() * 0.2F));
   }
 
   @Override
@@ -317,8 +325,8 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
     return pos.withinDistance(this.getPosition(), (double) distance);
   }*/
 
-  class BeeLookController extends LookController {
-    BeeLookController(MobEntity beeIn) {
+  class BeeLookController extends LookControl {
+    BeeLookController(Mob beeIn) {
       super(beeIn);
     }
 
@@ -393,7 +401,7 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
       if (ConfigManager.getImprovedAI()) {
         cachedPathHolder = SmartBee.smartBee(DrabbleBeeEntity.this, cachedPathHolder);
       } else {
-        Vector3d pos = this.getRandomLocation();
+        Vec3 pos = this.getRandomLocation();
         if (pos != null) {
           DrabbleBeeEntity.this.navigation.moveTo(DrabbleBeeEntity.this.navigation.createPath(new BlockPos(pos), 1), 1.0D);
         }
@@ -401,11 +409,11 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
     }
 
     @Nullable
-    private Vector3d getRandomLocation() {
-      Vector3d vector3d = DrabbleBeeEntity.this.getViewVector(0.0F);
+    private Vec3 getRandomLocation() {
+      Vec3 vector3d = DrabbleBeeEntity.this.getViewVector(0.0F);
 
-      Vector3d vector3d2 = RandomPositionGenerator.getAboveLandPos(DrabbleBeeEntity.this, 8, 7, vector3d, ((float) Math.PI / 2F), 2, 1);
-      return vector3d2 != null ? vector3d2 : RandomPositionGenerator.getAirPos(DrabbleBeeEntity.this, 8, 4, -2, vector3d, (double) ((float) Math.PI / 2F));
+      Vec3 vector3d2 = RandomPos.getAboveLandPos(DrabbleBeeEntity.this, 8, 7, vector3d, ((float) Math.PI / 2F), 2, 1);
+      return vector3d2 != null ? vector3d2 : RandomPos.getAirPos(DrabbleBeeEntity.this, 8, 4, -2, vector3d, (double) ((float) Math.PI / 2F));
     }
   }
 
@@ -424,7 +432,7 @@ public class DrabbleBeeEntity extends AnimalEntity implements IFlyingAnimal, IAp
         tickCache = 20;
         if (this.entity.target == null) {
           AtomicBoolean foundFire = new AtomicBoolean(false);
-          AxisAlignedBB box = DrabbleBeeEntity.FIRE_SEARCH.move(this.entity.blockPosition());
+          AABB box = DrabbleBeeEntity.FIRE_SEARCH.move(this.entity.blockPosition());
           BlockPos.betweenClosed((int) box.minX, (int) box.minY, (int) box.minZ, (int) box.maxX, (int) box.maxY, (int) box.maxZ).forEach(spot -> {
             if (foundFire.get()) {
               return;

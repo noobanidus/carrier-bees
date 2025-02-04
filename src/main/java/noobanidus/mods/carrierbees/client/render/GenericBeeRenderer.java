@@ -1,8 +1,8 @@
 package noobanidus.mods.carrierbees.client.render;
 
-import net.minecraft.client.renderer.entity.EntityRendererManager;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.CarrierBees;
@@ -15,7 +15,7 @@ public class GenericBeeRenderer extends MobRenderer<GenericBeeEntity, GenericBee
   public static final ResourceLocation GENERIC = new ResourceLocation(CarrierBees.MODID, "textures/entity/genericbee.png");
   public static final ResourceLocation GENERIC_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/genericbee_angry.png");
 
-  public GenericBeeRenderer(EntityRendererManager p_i226033_1_) {
+  public GenericBeeRenderer(EntityRenderDispatcher p_i226033_1_) {
     super(p_i226033_1_, new GenericBeeModel(), 0.4F);
     this.addLayer(new BeeHeldItemLayer<>(this));
   }

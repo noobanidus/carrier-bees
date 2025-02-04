@@ -3,16 +3,16 @@ package noobanidus.mods.carrierbees.setup;
 import com.tterrag.registrate.util.LazySpawnEggItem;
 import jdk.nashorn.internal.objects.Global;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.block.DispenserBlock;
-import net.minecraft.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnReason;
-import net.minecraft.entity.ai.attributes.AttributeModifierMap;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.BlockSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.entity.ai.attributes.GlobalEntityTypeAttributes;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.SpawnEggItem;
-import net.minecraft.util.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.core.Direction;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import noobanidus.libs.noobutil.advancement.GenericTrigger;
@@ -25,7 +25,7 @@ import java.util.Arrays;
 
 public class CommonSetup {
   public static void onAttribute (EntityAttributeCreationEvent event) {
-      AttributeModifierMap.MutableAttribute attr = AppleBeeEntity.createAttributes();
+      AttributeSupplier.Builder attr = AppleBeeEntity.createAttributes();
       event.put(ModEntities.BOMBLE_BEE.get(), attr.build());
       event.put(ModEntities.FUMBLE_BEE.get(), attr.build());
       event.put(ModEntities.CARRIER_BEE.get(), attr.build());
@@ -59,10 +59,10 @@ public class CommonSetup {
       SpawnEggItem.BY_ID.put(ModEntities.BOOGER_BEE.get(), ModEntities.BOOGER_BEE_EGG.get());
 
       DefaultDispenseItemBehavior spawnEggDispense = new DefaultDispenseItemBehavior() {
-        public ItemStack execute(IBlockSource source, ItemStack stack) {
+        public ItemStack execute(BlockSource source, ItemStack stack) {
           Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
           EntityType<?> entitytype = ((SpawnEggItem) stack.getItem()).getType(stack.getTag());
-          entitytype.spawn(source.getLevel(), stack, null, source.getPos().relative(direction), SpawnReason.DISPENSER, direction != Direction.UP, false);
+          entitytype.spawn(source.getLevel(), stack, null, source.getPos().relative(direction), MobSpawnType.DISPENSER, direction != Direction.UP, false);
           stack.shrink(1);
           return stack;
         }

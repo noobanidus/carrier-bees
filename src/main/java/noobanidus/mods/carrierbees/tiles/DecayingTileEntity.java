@@ -1,16 +1,16 @@
 package noobanidus.mods.carrierbees.tiles;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.tileentity.ITickableTileEntity;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.TickableBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public class DecayingTileEntity extends TileEntity implements ITickableTileEntity {
+public class DecayingTileEntity extends BlockEntity implements TickableBlockEntity {
   private int decay = 35;
 
-  public DecayingTileEntity(TileEntityType<?> p_i48289_1_) {
+  public DecayingTileEntity(BlockEntityType<?> p_i48289_1_) {
     super(p_i48289_1_);
   }
 
@@ -22,14 +22,14 @@ public class DecayingTileEntity extends TileEntity implements ITickableTileEntit
   }
 
   @Override
-  public void load(BlockState p_230337_1_, CompoundNBT p_230337_2_) {
+  public void load(BlockState p_230337_1_, CompoundTag p_230337_2_) {
     this.decay = p_230337_2_.getInt("decay");
     super.load(p_230337_1_, p_230337_2_);
   }
 
   @Override
-  public CompoundNBT save(CompoundNBT pCompound) {
-    CompoundNBT result = super.save(pCompound);
+  public CompoundTag save(CompoundTag pCompound) {
+    CompoundTag result = super.save(pCompound);
     result.putInt("decay", this.decay);
     return result;
   }

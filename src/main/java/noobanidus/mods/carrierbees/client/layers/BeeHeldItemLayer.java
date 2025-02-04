@@ -1,17 +1,17 @@
 package noobanidus.mods.carrierbees.client.layers;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.entity.IEntityRenderer;
-import net.minecraft.client.renderer.entity.layers.LayerRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.model.AgeableModel;
-import net.minecraft.client.renderer.model.ItemCameraTransforms;
-import net.minecraft.entity.passive.AnimalEntity;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.vector.Quaternion;
-import net.minecraft.util.math.vector.Vector3f;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import com.mojang.math.Quaternion;
+import com.mojang.math.Vector3f;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.client.model.BodyModel;
@@ -20,13 +20,13 @@ import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
 
 @SuppressWarnings("deprecation")
 @OnlyIn(Dist.CLIENT)
-public class BeeHeldItemLayer<T extends AnimalEntity, M extends BodyModel<T>> extends LayerRenderer<T, M> {
-  public BeeHeldItemLayer(IEntityRenderer<T, M> bee) {
+public class BeeHeldItemLayer<T extends Animal, M extends BodyModel<T>> extends RenderLayer<T, M> {
+  public BeeHeldItemLayer(RenderLayerParent<T, M> bee) {
     super(bee);
   }
 
   @Override
-  public void render(MatrixStack matrixStack, IRenderTypeBuffer buffer, int light, T entity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) {
+  public void render(PoseStack matrixStack, MultiBufferSource buffer, int light, T entity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) {
     ItemStack itemstack = entity.getMainHandItem();
     if (itemstack.isEmpty()) {
       itemstack = entity.getOffhandItem();
@@ -46,7 +46,7 @@ public class BeeHeldItemLayer<T extends AnimalEntity, M extends BodyModel<T>> ex
       matrixStack.mulPose(Vector3f.XN.rotationDegrees(block ? 180f : 90f));
       matrixStack.mulPose(new Quaternion(m.body.xRot * 1f, m.body.yRot * 1f, m.body.zRot * 1f, false));
       matrixStack.scale(0.5f, 0.5f, 0.5f);
-      Minecraft.getInstance().getItemInHandRenderer().renderItem(entity, itemstack, ItemCameraTransforms.TransformType.FIXED, true, matrixStack, buffer, light);
+      Minecraft.getInstance().getItemInHandRenderer().renderItem(entity, itemstack, ItemTransforms.TransformType.FIXED, true, matrixStack, buffer, light);
       matrixStack.popPose();
       matrixStack.popPose();
     }

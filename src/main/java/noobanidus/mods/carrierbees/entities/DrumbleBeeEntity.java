@@ -1,14 +1,14 @@
 package noobanidus.mods.carrierbees.entities;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.Level;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.DrumbleCombEntity;
 
 public class DrumbleBeeEntity extends AppleBeeEntity {
-  public DrumbleBeeEntity(EntityType<? extends DrumbleBeeEntity> type, World world) {
+  public DrumbleBeeEntity(EntityType<? extends DrumbleBeeEntity> type, Level world) {
     super(type, world);
   }
 
@@ -57,7 +57,7 @@ public class DrumbleBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

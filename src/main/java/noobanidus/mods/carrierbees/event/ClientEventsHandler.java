@@ -3,8 +3,8 @@ package noobanidus.mods.carrierbees.event;
 import com.google.common.eventbus.Subscribe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.MovementInput;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.client.player.Input;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.InputUpdateEvent;
@@ -24,7 +24,7 @@ import java.util.Objects;
 public class ClientEventsHandler {
   @SubscribeEvent
   public static void tumbleHandler(EntityViewRenderEvent.CameraSetup event) {
-    PlayerEntity player = Minecraft.getInstance().player;
+    Player player = Minecraft.getInstance().player;
     if (player != null && player.getEffect(ModEffects.TUMBLE.get()) != null) {
       event.setRoll(180f);
     }
@@ -36,7 +36,7 @@ public class ClientEventsHandler {
       return;
     }
 
-    MovementInput input = event.getMovementInput();
+    Input input = event.getMovementInput();
     boolean forwardKeyDown = input.up;
     boolean backKeyDown = input.down;
     boolean leftKeyDown = input.left;

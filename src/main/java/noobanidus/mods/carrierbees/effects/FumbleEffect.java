@@ -1,21 +1,21 @@
 package noobanidus.mods.carrierbees.effects;
 
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.potion.Effect;
-import net.minecraft.potion.EffectType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraftforge.common.ForgeHooks;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 
 import java.util.Random;
 
-public class FumbleEffect extends Effect implements IBeeEffect {
+public class FumbleEffect extends MobEffect implements IBeeEffect {
   private static final Random rand = new Random();
   private static int OFF_HAND_SLOT = 40;
 
   public FumbleEffect() {
-    super(EffectType.HARMFUL, 0x10eb26);
+    super(MobEffectCategory.HARMFUL, 0x10eb26);
   }
 
   @Override
@@ -25,12 +25,12 @@ public class FumbleEffect extends Effect implements IBeeEffect {
 
   @Override
   public void applyEffectTick(LivingEntity entity, int amplifier) {
-    if (entity instanceof PlayerEntity && !entity.level.isClientSide()) {
+    if (entity instanceof Player && !entity.level.isClientSide()) {
       if (rand.nextInt(ConfigManager.getFumbleChance()) != 0) {
         // Don't drop an item every tick
         return;
       }
-      PlayerEntity player = (PlayerEntity) entity;
+      Player player = (Player) entity;
       ItemStack stack = ItemStack.EMPTY;
       int slot = 0;
       for (int i = 0; i < amplifier + 1; i++) {

@@ -1,7 +1,7 @@
 package noobanidus.mods.carrierbees.setup;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.ParticleManager;
+import net.minecraft.client.particle.ParticleEngine;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ParticleFactoryRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -14,7 +14,7 @@ import noobanidus.mods.carrierbees.init.ModParticles;
 public class ClientEvents {
   @SubscribeEvent
   public static void onParticle(ParticleFactoryRegisterEvent event) {
-    ParticleManager manager = Minecraft.getInstance().particleEngine;
+    ParticleEngine manager = Minecraft.getInstance().particleEngine;
     manager.register(ModParticles.DRIPPING_BOOGER.get(), BoogerParticle.DrippingBoogerFactory::new);
     manager.register(ModParticles.LANDING_BOOGER.get(), BoogerParticle.LandingBoogerFactory::new);
     manager.register(ModParticles.FALLING_BOOGER.get(), BoogerParticle.FallingBoogerFactory::new);

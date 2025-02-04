@@ -1,6 +1,6 @@
 package noobanidus.mods.carrierbees.mixins;
 
-import net.minecraft.entity.passive.BeeEntity;
+import net.minecraft.world.entity.animal.Bee;
 import noobanidus.mods.carrierbees.compat.BumbleZone;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.ai.CachedPathHolder;
@@ -11,16 +11,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(BeeEntity.WanderGoal.class)
+@Mixin(Bee.BeeWanderGoal.class)
 public class MixinBeePathFinding {
   @Unique
-  private BeeEntity beeEntity;
+  private Bee beeEntity;
 
   @Unique
   private CachedPathHolder cachedPathHolder;
 
   @Inject(method = "<init>(Lnet/minecraft/entity/passive/BeeEntity;)V", at = @At(value = "RETURN"), require = 1)
-  private void init(BeeEntity beeEntity, CallbackInfo ci) {
+  private void init(Bee beeEntity, CallbackInfo ci) {
     this.beeEntity = beeEntity;
   }
 

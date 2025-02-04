@@ -1,8 +1,8 @@
 package noobanidus.mods.carrierbees.init;
 
 import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.block.material.Material;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.resources.ResourceLocation;
 import noobanidus.mods.carrierbees.block.CrawlBlock;
 
 import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;

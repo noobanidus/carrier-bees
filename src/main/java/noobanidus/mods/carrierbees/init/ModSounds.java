@@ -1,7 +1,7 @@
 package noobanidus.mods.carrierbees.init;
 
 import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.util.SoundEvent;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.event.RegistryEvent;
 
 import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;

@@ -1,10 +1,10 @@
 package noobanidus.mods.carrierbees.client.render;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.entity.EntityRendererManager;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import noobanidus.mods.carrierbees.CarrierBees;
@@ -35,18 +35,18 @@ public class CarrierBeeRenderer extends MobRenderer<AppleBeeEntity, CarrierBeeMo
   private static final ResourceLocation BOOGER_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/boogerbee.png");
   private static final ResourceLocation BOOGER_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/boogerbee_angry.png");
 
-  public CarrierBeeRenderer(EntityRendererManager bee, CarrierBeeModel<AppleBeeEntity> model) {
+  public CarrierBeeRenderer(EntityRenderDispatcher bee, CarrierBeeModel<AppleBeeEntity> model) {
     super(bee, model, 0.4F);
     this.addLayer(new BeeHeldItemLayer<>(this));
   }
 
-  public CarrierBeeRenderer(EntityRendererManager bee) {
+  public CarrierBeeRenderer(EntityRenderDispatcher bee) {
     super(bee, new CarrierBeeModel<>(), 0.4F);
     this.addLayer(new BeeHeldItemLayer<>(this));
   }
 
   @Override
-  public void render(AppleBeeEntity pEntity, float pEntityYaw, float pPartialTicks, MatrixStack stack, IRenderTypeBuffer pBuffer, int pPackedLight) {
+  public void render(AppleBeeEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack stack, MultiBufferSource pBuffer, int pPackedLight) {
     stack.pushPose();
     float scale = 1.5f;
     if (pEntity instanceof BombleBeeEntity) {

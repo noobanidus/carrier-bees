@@ -1,9 +1,9 @@
 package noobanidus.mods.carrierbees;
 
-import net.minecraft.block.Blocks;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -36,7 +36,7 @@ public class CarrierBees {
   public static final ResourceLocation QUEEN_LOCATION = new ResourceLocation(MODID, "queen");
   public static final ResourceLocation STEED_LOCATION = new ResourceLocation(MODID, "steed");
 
-  public static ItemGroup GROUP = new ItemGroup(MODID) {
+  public static CreativeModeTab GROUP = new CreativeModeTab(MODID) {
     @Override
     public ItemStack makeIcon() {
       return new ItemStack(Blocks.HONEYCOMB_BLOCK);

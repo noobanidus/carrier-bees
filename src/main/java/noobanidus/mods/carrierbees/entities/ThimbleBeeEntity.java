@@ -3,23 +3,29 @@ package noobanidus.mods.carrierbees.entities;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.*;
-import net.minecraft.entity.ai.attributes.AttributeModifierMap;
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.IServerWorld;
-import net.minecraft.world.World;
-import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.ThimbleCombEntity;
 import noobanidus.mods.carrierbees.init.ModEntities;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+
 public class ThimbleBeeEntity extends AppleBeeEntity {
-  public ThimbleBeeEntity(EntityType<? extends ThimbleBeeEntity> type, World world) {
+  public ThimbleBeeEntity(EntityType<? extends ThimbleBeeEntity> type, Level world) {
     super(type, world);
     shouldSting = false;
   }
@@ -32,22 +38,22 @@ public class ThimbleBeeEntity extends AppleBeeEntity {
     }
   }
 
-  public static AttributeModifierMap.MutableAttribute createAttributes() {
-    return MobEntity.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0D).add(Attributes.FLYING_SPEED, 0.4).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.FOLLOW_RANGE, 128.0D);
+  public static AttributeSupplier.Builder createAttributes() {
+    return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0D).add(Attributes.FLYING_SPEED, 0.4).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.FOLLOW_RANGE, 128.0D);
   }
 
   @Override
-  public ILivingEntityData finalizeSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data, @Nullable CompoundNBT nbt) {
+  public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data, @Nullable CompoundTag nbt) {
     if (ConfigManager.getAdditionalThimblebees()) {
       if (nbt == null || !nbt.contains("summoned")) {
         if (nbt == null) {
-          nbt = new CompoundNBT();
+          nbt = new CompoundTag();
         }
         nbt.putBoolean("summoned", true);
-        if (world instanceof ServerWorld) {
+        if (world instanceof ServerLevel) {
           int count = random.nextInt(1) + 1;
           for (int i = 0; i < count; i++) {
-            ThimbleBeeEntity entity = ModEntities.THIMBLE_BEE.get().create((ServerWorld) world, nbt, null, null, blockPosition(), reason, true, true);
+            ThimbleBeeEntity entity = ModEntities.THIMBLE_BEE.get().create((ServerLevel) world, nbt, null, null, blockPosition(), reason, true, true);
             if (entity != null) {
               world.addFreshEntity(entity);
             }
@@ -95,7 +101,7 @@ public class ThimbleBeeEntity extends AppleBeeEntity {
         return;
       }
       if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        World world = this.parentEntity.level;
+        Level world = this.parentEntity.level;
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

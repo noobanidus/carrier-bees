@@ -1,13 +1,13 @@
 package noobanidus.mods.carrierbees.entities.controller;
 
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.controller.MovementController;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.util.Mth;
 import noobanidus.mods.carrierbees.entities.BeehemothEntity;
 
-import net.minecraft.entity.ai.controller.MovementController.Action;
+import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 
-public class FlyerMoveController extends MovementController {
+public class FlyerMoveController extends MoveControl {
   private final BeehemothEntity entity;
 
   public FlyerMoveController(BeehemothEntity entity) {
@@ -18,12 +18,12 @@ public class FlyerMoveController extends MovementController {
   @Override
   public void tick() {
     if (entity.isControlledByLocalInstance()) {
-      operation = Action.WAIT;
+      operation = Operation.WAIT;
       return;
     }
 
-    if (this.operation == MovementController.Action.MOVE_TO) {
-      this.operation = MovementController.Action.WAIT;
+    if (this.operation == MoveControl.Operation.MOVE_TO) {
+      this.operation = MoveControl.Operation.WAIT;
       this.mob.setNoGravity(true);
       double d0 = this.wantedX - this.mob.getX();
       double d1 = this.wantedY - this.mob.getY();
@@ -35,7 +35,7 @@ public class FlyerMoveController extends MovementController {
         return;
       }
 
-      float f = (float) (MathHelper.atan2(d2, d0) * (double) (180F / (float) Math.PI)) - 90.0F;
+      float f = (float) (Mth.atan2(d2, d0) * (double) (180F / (float) Math.PI)) - 90.0F;
       this.mob.yRot = this.rotlerp(this.mob.yRot, f, 90.0F);
       float f1;
       if (this.mob.isOnGround()) {

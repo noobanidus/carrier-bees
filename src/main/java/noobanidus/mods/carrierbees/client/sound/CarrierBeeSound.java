@@ -1,19 +1,19 @@
 package noobanidus.mods.carrierbees.client.sound;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.TickableSound;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.passive.AnimalEntity;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.SoundEvent;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import noobanidus.mods.carrierbees.entities.IAppleBee;
 
-public abstract class CarrierBeeSound<T extends AnimalEntity & IAppleBee> extends TickableSound {
+public abstract class CarrierBeeSound<T extends Animal & IAppleBee> extends AbstractTickableSoundInstance {
   protected final T beeInstance;
   private boolean hasSwitchedSound = false;
 
-  public CarrierBeeSound(T bee, SoundEvent p_i46532_1_, SoundCategory p_i46532_2_) {
+  public CarrierBeeSound(T bee, SoundEvent p_i46532_1_, SoundSource p_i46532_2_) {
     super(p_i46532_1_, p_i46532_2_);
     this.beeInstance = bee;
     this.x = bee.getX();
@@ -36,13 +36,13 @@ public abstract class CarrierBeeSound<T extends AnimalEntity & IAppleBee> extend
       this.x = this.beeInstance.getX();
       this.y = this.beeInstance.getY();
       this.z = this.beeInstance.getZ();
-      float dist = MathHelper.sqrt(Entity.getHorizontalDistanceSqr(this.beeInstance.getDeltaMovement()));
+      float dist = Mth.sqrt(Entity.getHorizontalDistanceSqr(this.beeInstance.getDeltaMovement()));
       if (this.beeInstance.isBeehemoth()) {
         dist *= 100;
       }
       if (dist >= 0.005f) {
-        this.pitch = MathHelper.lerp(MathHelper.clamp(dist, this.getMinPitch(), this.getMaxPitch()), this.getMinPitch(), this.getMaxPitch());
-        this.volume = MathHelper.lerp(MathHelper.clamp(dist, 0.0F, 0.5F), 0.0F, 1.2F);
+        this.pitch = Mth.lerp(Mth.clamp(dist, this.getMinPitch(), this.getMaxPitch()), this.getMinPitch(), this.getMaxPitch());
+        this.volume = Mth.lerp(Mth.clamp(dist, 0.0F, 0.5F), 0.0F, 1.2F);
       } else {
         this.pitch = 0.0F;
         this.volume = 0.0F;
@@ -76,7 +76,7 @@ public abstract class CarrierBeeSound<T extends AnimalEntity & IAppleBee> extend
     return !this.beeInstance.isSilent();
   }
 
-  protected abstract TickableSound getNextSound();
+  protected abstract AbstractTickableSoundInstance getNextSound();
 
   protected abstract boolean shouldSwitchSound();
 }
