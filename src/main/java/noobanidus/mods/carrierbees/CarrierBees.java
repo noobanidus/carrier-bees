@@ -22,13 +22,6 @@ public class CarrierBees {
   public static ResourceLocation rl (String path) {
     return ResourceLocation.fromNamespaceAndPath(MODID, path);
   }
-/*
-  public static CreativeModeTab GROUP = new CreativeModeTab(MODID) {
-    @Override
-    public ItemStack makeIcon() {
-      return new ItemStack(Blocks.HONEYCOMB_BLOCK);
-    }
-  };*/
 
   public CarrierBees(ModContainer container, IEventBus modBus) {
     container.registerConfig(ModConfig.Type.COMMON, ConfigManager.COMMON_CONFIG);
@@ -44,6 +37,7 @@ public class CarrierBees {
     ModBlocks.register(modBus);
     ModBlockEntities.register(modBus);
     ModParticles.register(modBus);
+    ModCreativeTabs.register(modBus);
   }
 
   private void onCommands(RegisterCommandsEvent event) {
