@@ -42,6 +42,11 @@ public class BoogerBeeEntity extends AdvancedBee {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+      return true;
+    }
+
+    @Override
     public boolean canUse() {
       return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
     }

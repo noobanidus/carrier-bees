@@ -351,6 +351,10 @@ public class ModEntities {
       .register();
 */
 
+  public static Collection<DeferredHolder<EntityType<?>, ? extends EntityType<?>>> getEntries() {
+    return REGISTER.getEntries();
+  }
+
   public static void register(IEventBus bus) {
     REGISTER.register(bus);
   }
