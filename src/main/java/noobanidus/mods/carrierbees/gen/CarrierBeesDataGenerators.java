@@ -28,5 +28,7 @@ public class CarrierBeesDataGenerators {
     generator.addProvider(event.includeServer(), new CarrierBeesDamageTypeTagProvider(output, provider, helper));
     generator.addProvider(event.includeClient(), new CarrierBeesLanguageProvider(output));
     generator.addProvider(event.includeClient(), new CarrierBeesBlockStateProvider(output, helper));
+    generator.addProvider(event.includeClient(), new CarrierBeesItemModelProvider(output, helper));
+    generator.addProvider(event.includeClient(), new CarrierBeesParticleProvider(output, helper));
   }
 }

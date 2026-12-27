@@ -7,6 +7,8 @@ import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.CarrierBeesTags;
 import noobanidus.mods.carrierbees.init.ModBlocks;
 import noobanidus.mods.carrierbees.init.ModEffects;
+import noobanidus.mods.carrierbees.init.ModEntities;
+import noobanidus.mods.carrierbees.init.ModItems;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
@@ -43,10 +45,14 @@ public class CarrierBeesLanguageProvider extends LanguageProvider {
     addEffect(ModEffects.DRUMBLE, getDescription(ModEffects.DRUMBLE));
     addEffect(ModEffects.EXPLOSIVE, getDescription(ModEffects.EXPLOSIVE));
     addEffect(ModEffects.FUMBLE, getDescription(ModEffects.FUMBLE));
+    addEffect(ModEffects.GENERIC, getDescription(ModEffects.GENERIC));
     addEffect(ModEffects.JUMBLE, getDescription(ModEffects.JUMBLE));
     addEffect(ModEffects.STUMBLE, getDescription(ModEffects.STUMBLE));
     addEffect(ModEffects.THIMBLE, getDescription(ModEffects.THIMBLE));
     addEffect(ModEffects.TUMBLE, getDescription(ModEffects.TUMBLE));
+
+    ModItems.getEntries().forEach(item -> addItem(item, getDescription(item)));
+    ModEntities.getEntries().forEach(entity -> addEntityType(entity, getDescription(entity)));
 
     add(CarrierBeesTags.MobEffects.EFFECT_PERSISTS, "Effects Persist Through Death");
     add(CarrierBeesTags.Items.CRUMBLE_BLACKLIST, "Crumble Blacklist");
