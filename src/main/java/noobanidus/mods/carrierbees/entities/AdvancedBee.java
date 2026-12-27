@@ -201,7 +201,7 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
           .distanceToSqr(this) < 4.0;
       this.setRolling(flag);
     }
-    if (this.getY() < 1) {
+    if (this.getY() < this.level().getMinBuildHeight()) {
       this.hurt(this.damageSources().fellOutOfWorld(), Float.MAX_VALUE);
     }
   }
