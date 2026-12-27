@@ -17,7 +17,6 @@ import noobanidus.mods.carrierbees.init.ModSounds;
 public class BoogerBeeEntity extends AdvancedBee {
   public BoogerBeeEntity(EntityType<? extends BoogerBeeEntity> type, Level world) {
     super(type, world);
-    shouldSting = false;
   }
 
   @Override

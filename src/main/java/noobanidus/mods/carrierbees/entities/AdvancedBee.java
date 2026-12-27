@@ -398,25 +398,6 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
     this.setLastHurtByMob(attacker);
   }
 
-  static class StingGoal extends MeleeAttackGoal {
-    private final AdvancedBee bee;
-
-    StingGoal(AdvancedBee bee, double speed, boolean longMemory) {
-      super(bee, speed, longMemory);
-      this.bee = bee;
-    }
-
-    @Override
-    public boolean canUse() {
-      return super.canUse() && this.bee.isAngry() && !this.bee.hasStung();
-    }
-
-    @Override
-    public boolean canContinueToUse() {
-      return super.canContinueToUse() && this.bee.isAngry() && !this.bee.hasStung();
-    }
-  }
-
   static class AngerGoal extends HurtByTargetGoal {
     AngerGoal(AdvancedBee mob) {
       super(mob);
