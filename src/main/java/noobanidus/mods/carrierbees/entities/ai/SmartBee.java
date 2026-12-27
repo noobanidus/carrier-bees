@@ -15,6 +15,7 @@ public class SmartBee {
         beeEntity.blockPosition().distManhattan(cachedPathHolder.cachedPath.getTarget()) <= 4) {
       BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
       Level world = beeEntity.level();
+      int floor = world.getMinBuildHeight() + 2;
 
       boolean targeting = beeEntity.getTarget() != null;
       boolean noSnipe = beeEntity instanceof AdvancedBee advanced && advanced.noSnipe();
@@ -37,8 +38,8 @@ public class SmartBee {
           );
 
           int height = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutable.getX(), mutable.getZ());
-          if (mutable.getY() <= 2 || height == 0) {
-            mutable.setY(Math.max((int) beeEntity.getX(), 2));
+          if (mutable.getY() <= floor || height <= world.getMinBuildHeight()) {
+            mutable.setY(Math.max(beeEntity.getBlockY(), floor));
             continue;
           }
           if (mutable.getY() >= height + ConfigManager.getAIHeight()) {
