@@ -22,6 +22,7 @@ public class CarrierBeeModel<T extends AdvancedBee> extends BodyModel<T> {
   public CarrierBeeModel(ModelPart root) {
     super(false, 24.0F, 0.0F);
     this.bone = root.getChild("bone");
+    this.body = this.bone;
     ModelPart modelpart = this.bone.getChild("body");
     this.stinger = modelpart.getChild("stinger");
     this.leftAntenna = modelpart.getChild("left_antenna");

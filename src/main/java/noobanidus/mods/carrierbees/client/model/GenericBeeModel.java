@@ -29,20 +29,21 @@ public class GenericBeeModel extends BodyModel<GenericBeeEntity> {
   private float bodyPitch;
 
   public GenericBeeModel(ModelPart root) {
-    this.rightAntenna = root.getChild("rightAntenna");
-    this.leftAntenna = root.getChild("leftAntenna");
-    this.stinger = root.getChild("stinger");
-    this.rightWing = root.getChild("rightWing");
-    this.leftWing = root.getChild("leftWing");
-    this.frontLegs = root.getChild("frontLegs");
-    this.middleLegs = root.getChild("middleLegs");
-    this.backLegs = root.getChild("backLegs");
-    this.teeth = root.getChild("teeth");
-    this.tutu_up = root.getChild("tutu_up");
-    this.tutu_down = root.getChild("tutu_down");
-    this.tutu_east = root.getChild("tutu_east");
-    this.tutu_west = root.getChild("tutu_west");
-    this.cap = root.getChild("cap");
+    this.body = root.getChild("bone").getChild("body");
+    this.rightAntenna = this.body.getChild("rightAntenna");
+    this.leftAntenna = this.body.getChild("leftAntenna");
+    this.stinger = this.body.getChild("stinger");
+    this.rightWing = this.body.getChild("rightWing");
+    this.leftWing = this.body.getChild("leftWing");
+    this.frontLegs = this.body.getChild("frontLegs");
+    this.middleLegs = this.body.getChild("middleLegs");
+    this.backLegs = this.body.getChild("backLegs");
+    this.teeth = this.body.getChild("teeth");
+    this.tutu_up = this.body.getChild("tutu_up");
+    this.tutu_down = this.body.getChild("tutu_down");
+    this.tutu_east = this.body.getChild("tutu_east");
+    this.tutu_west = this.body.getChild("tutu_west");
+    this.cap = this.body.getChild("cap");
   }
 
   public static LayerDefinition createBodyLayer() {
