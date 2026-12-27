@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import noobanidus.mods.carrierbees.client.sound.*;
 import noobanidus.mods.carrierbees.entities.AdvancedBee;
+import noobanidus.mods.carrierbees.entities.DrabbleBeeEntity;
 import noobanidus.mods.carrierbees.entities.GenericBeeEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,6 +27,8 @@ public class MixinClientWorld {
         beeSound = bee.isAngry() ? new CarrierBeeAngrySound<>(bee, random) : new CarrierBeeFlightSound<>(bee, random);
       }
       Minecraft.getInstance().getSoundManager().queueTickingSound(beeSound);
+    } else if (entityToSpawn instanceof DrabbleBeeEntity bee) {
+      Minecraft.getInstance().getSoundManager().queueTickingSound(new CarrierBeeFlightSound<>(bee, SoundInstance.createUnseededRandom()));
     }
   }
 }
