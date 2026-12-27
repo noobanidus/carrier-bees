@@ -1,17 +1,19 @@
 package noobanidus.mods.carrierbees.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 
 import noobanidus.mods.carrierbees.client.model.BodyModel;
+import org.joml.Quaternionf;
 
 @SuppressWarnings("deprecation")
 public class BeeHeldItemLayer<T extends Animal, M extends BodyModel<T>> extends RenderLayer<T, M> {
@@ -37,10 +39,10 @@ public class BeeHeldItemLayer<T extends Animal, M extends BodyModel<T>> extends 
       matrixStack.pushPose();
       matrixStack.translate(0, block ? 1.57 : 1.5, block ? 0.15 : 0.05);
       matrixStack.translate(0, -m.body.xRot * 0.5f, 0);
-      matrixStack.mulPose(Vector3f.XN.rotationDegrees(block ? 180f : 90f));
-      matrixStack.mulPose(new Quaternion(m.body.xRot * 1f, m.body.yRot * 1f, m.body.zRot * 1f, false));
+      matrixStack.mulPose(Axis.XN.rotationDegrees(block ? 180f : 90f));
+      matrixStack.mulPose(new Quaternionf().rotationXYZ(m.body.xRot, m.body.yRot, m.body.zRot));
       matrixStack.scale(0.5f, 0.5f, 0.5f);
-      Minecraft.getInstance().getItemInHandRenderer().renderItem(entity, itemstack, ItemTransforms.TransformType.FIXED, true, matrixStack, buffer, light);
+      Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(entity, itemstack, ItemDisplayContext.FIXED, true, matrixStack, buffer, light);
       matrixStack.popPose();
       matrixStack.popPose();
     }
