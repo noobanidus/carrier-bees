@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
@@ -60,7 +59,6 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
   private int underWaterTicks;
   private int timeSinceSting;
   private UUID targetPlayer;
-  protected boolean shouldSting = true;
 
   public AdvancedBee(EntityType<? extends AdvancedBee> entityType, Level level) {
     super(entityType, level);
@@ -103,9 +101,6 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
 
   @Override
   protected void registerGoals() {
-    if (shouldSting) {
-      this.goalSelector.addGoal(0, new StingGoal(this, 1.4D, true));
-    }
     this.goalSelector.addGoal(8, new AdvancedBee.BeeWanderGoal());
     this.goalSelector.addGoal(9, new FloatGoal(this));
     this.targetSelector.addGoal(1, new AngerGoal(this).setAlertOthers());
