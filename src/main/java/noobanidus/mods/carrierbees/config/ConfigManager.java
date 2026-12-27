@@ -40,6 +40,8 @@ public class ConfigManager {
   private static ModConfigSpec.BooleanValue ADDITIONAL_THIMBLEBEES;
   private static ModConfigSpec.BooleanValue EFFECTS_PERSIST;
   private static ModConfigSpec.BooleanValue SNIPER_MODE;
+  private static ModConfigSpec.BooleanValue EFFECTS_PERSIST_TAG;
+  private static ModConfigSpec.BooleanValue HIDE_PARTICLES;
 
   private static int always_angry = -1;
   private static float honeycomb_damage = -1;
@@ -59,6 +61,8 @@ public class ConfigManager {
   private static int additional_thimblebees = -1;
   private static int effects_persist = -1;
   private static int sniper_mode = -1;
+  private static int effects_persist_tag = -1;
+  private static int hide_particles = -1;
 
   public static boolean getSniperMode () {
     if (sniper_mode == -1) {
@@ -72,6 +76,20 @@ public class ConfigManager {
       effects_persist = EFFECTS_PERSIST.get() ? 1 : 0;
     }
     return effects_persist == 1;
+  }
+
+  public static boolean getEffectsPersistTag() {
+    if (effects_persist_tag == -1) {
+      effects_persist_tag = EFFECTS_PERSIST_TAG.get() ? 1 : 0;
+    }
+    return effects_persist_tag == 1;
+  }
+
+  public static boolean getHideParticles() {
+    if (hide_particles == -1) {
+      hide_particles = HIDE_PARTICLES.get() ? 1 : 0;
+    }
+    return hide_particles == 1;
   }
 
   public static boolean getAdditionalThimblebees () {
@@ -223,6 +241,8 @@ public class ConfigManager {
     ALWAYS_ANGRY = COMMON_BUILDER.comment("whether or not bees will always attack or only if angered").define("always_angry", true);
     STING_KILLS = COMMON_BUILDER.comment("whether or not bees will die after stinging").define("sting_kills", false);
     EFFECTS_PERSIST = COMMON_BUILDER.comment("whether or not potion effects given by bees should persist through death").define("effects_persist", true);
+    EFFECTS_PERSIST_TAG = COMMON_BUILDER.comment("if effects_persist is true, whether or not only effects in the carrierbees:effect_persists tag should persist").define("effects_persist_tag", false);
+    HIDE_PARTICLES = COMMON_BUILDER.comment("whether or not the particles of potion effects given by bees should be hidden").define("hide_particles", false);
     IMPROVE_AI = COMMON_BUILDER.comment("whether or not bees should have their AI improved").define("improved_ai", true);
     AI_HEIGHT = COMMON_BUILDER.comment("if improved_ai is true, the maximum height above the highest block a bee should fly to").defineInRange("ai_height", 10, 1, Integer.MAX_VALUE);
     SNIPER_MODE = COMMON_BUILDER.comment("if improved_ai is true, whether or not bees should remain stationary when they have a target").define("sniper_mode", true);
@@ -260,6 +280,8 @@ public class ConfigManager {
       ai_height = -1;
       sniper_mode = -1;
       effects_persist = -1;
+      effects_persist_tag = -1;
+      hide_particles = -1;
       additional_thimblebees = -1;
       CarrierBees.LOG.info("CarrierBees config reloaded!");
     }
