@@ -19,7 +19,7 @@ public class MixinBeePathFinding {
   @Unique
   private CachedPathHolder cachedPathHolder;
 
-  @Inject(method = "<init>(Lnet/minecraft/entity/passive/BeeEntity;)V", at = @At(value = "RETURN"), require = 1)
+  @Inject(method = "<init>(Lnet/minecraft/world/entity/animal/Bee;)V", at = @At(value = "RETURN"), require = 1)
   private void init(Bee beeEntity, CallbackInfo ci) {
     this.beeEntity = beeEntity;
   }
@@ -34,7 +34,7 @@ public class MixinBeePathFinding {
       require = 1)
   private void newWander(CallbackInfo ci) {
     // Applies Bumblezone AI outside of the Bumblezone dimension
-    if (ConfigManager.getImprovedAI() && !beeEntity.level.dimension().equals(BumbleZone.BZ_WORLD_KEY)) {
+    if (ConfigManager.getImprovedAI() && !beeEntity.level().dimension().equals(BumbleZone.BZ_WORLD_KEY)) {
       cachedPathHolder = SmartBee.smartBee(beeEntity, cachedPathHolder);
       ci.cancel();
     }

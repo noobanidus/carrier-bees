@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.JumbleCombEntity;
 
-public class JumbleBeeEntity extends AppleBeeEntity {
+public class JumbleBeeEntity extends AdvancedBee{
   public JumbleBeeEntity(EntityType<? extends JumbleBeeEntity> type, Level world) {
     super(type, world);
   }
@@ -37,7 +37,7 @@ public class JumbleBeeEntity extends AppleBeeEntity {
 
     @Override
     public boolean canUse() {
-      return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
+      return this.parentEntity.getTarget() != null;
     }
 
     @Override
@@ -47,7 +47,7 @@ public class JumbleBeeEntity extends AppleBeeEntity {
 
     @Override
     public boolean canContinueToUse() {
-      return this.parentEntity.isAngry();
+      return true;
     }
 
     @Override
@@ -63,8 +63,8 @@ public class JumbleBeeEntity extends AppleBeeEntity {
       if (livingentity == null) {
         return;
       }
-      if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        Level world = this.parentEntity.level;
+      if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.hasLineOfSight(livingentity)) {
+        Level world = this.parentEntity.level();
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

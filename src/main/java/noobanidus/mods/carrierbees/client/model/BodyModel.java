@@ -3,12 +3,12 @@ package noobanidus.mods.carrierbees.client.model;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.model.AgeableListModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.world.entity.AgableMob;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.AgeableMob;
 
 import java.util.function.Function;
 
-public abstract class BodyModel<T extends AgableMob> extends AgeableListModel<T> {
+public abstract class BodyModel<T extends AgeableMob> extends AgeableListModel<T> {
   public ModelPart body;
 
   public BodyModel(boolean p_i225943_1_, float p_i225943_2_, float p_i225943_3_) {

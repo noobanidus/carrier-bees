@@ -1,10 +1,6 @@
 package noobanidus.mods.carrierbees.init;
 
-import net.minecraft.potion.Effects;
-
-import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
-
-public class ModLang {
+/*public class ModLang {
   static {
     REGISTRATE.addRawLang("itemGroup.carrierbees", "Carrier Bees");
     REGISTRATE.addRawLang("subtitles.carrierbees.sploosh", "Sploosh!");
@@ -20,8 +16,8 @@ public class ModLang {
     REGISTRATE.addRawLang("carrierbees.advancements.queen.description", "Promote a Beehemoth into a Queen Beehemoth!");
     REGISTRATE.addRawLang("carrierbees.advancements.root.title", "Carried Away");
     REGISTRATE.addRawLang("carrierbees.advancements.root.title.desc", "No bath-houses included, sorry.");
-/*    REGISTRATE.addRawLang("carrierbees.advancements.royal_jelly.title", "Aeroplane Royal Jelly");
-    REGISTRATE.addRawLang("carrierbees.advancements.royal_jelly.description", "I like aeroplane jelly!");*/
+*//*    REGISTRATE.addRawLang("carrierbees.advancements.royal_jelly.title", "Aeroplane Royal Jelly");
+    REGISTRATE.addRawLang("carrierbees.advancements.royal_jelly.description", "I like aeroplane jelly!");*//*
     REGISTRATE.addRawLang("carrierbees.advancements.steed.title", "Loyal Steed");
     REGISTRATE.addRawLang("carrierbees.advancements.steed.description", "Befriend a Beehemoth and dub it your flying steed.");
     REGISTRATE.addRawLang("entity.carrierbees.beehemoth_queen", "Queen Beehemoth");
@@ -36,4 +32,4 @@ public class ModLang {
 
   public static void load() {
   }
-}
+}*/

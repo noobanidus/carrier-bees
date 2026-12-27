@@ -16,17 +16,14 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.ForgeEventFactory;
+
 import noobanidus.mods.carrierbees.config.ConfigManager;
-import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
-import noobanidus.mods.carrierbees.entities.IAppleBee;
+import noobanidus.mods.carrierbees.entities.IAdvancedBee;
 import noobanidus.mods.carrierbees.entities.projectiles.BombEntity;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
-
-import net.minecraft.world.level.Explosion.BlockInteraction;
 
 public class BeeExplosion extends Explosion {
   private final Level world;
@@ -70,7 +67,7 @@ public class BeeExplosion extends Explosion {
     ForgeEventFactory.onExplosionDetonate(this.world, this, list, f3);
 
     for (Entity entity : list) {
-      if (entity.ignoreExplosion() || entity instanceof BombEntity || entity instanceof IAppleBee || entity instanceof Bee) {
+      if (entity.ignoreExplosion() || entity instanceof BombEntity || entity instanceof IAdvancedBee || entity instanceof Bee) {
         continue;
       }
       if (entity instanceof LivingEntity) {

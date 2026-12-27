@@ -8,10 +8,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.level.Level;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.level().Level;
+import net.minecraft.server.level().ServerLevel;
+
+
 import noobanidus.mods.carrierbees.entities.BoogerBeeEntity;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
@@ -58,7 +58,7 @@ public class GenericCombEntity extends HoneyCombEntity {
 
   @Override
   protected void onHit(HitResult ray) {
-    if (!level.isClientSide) {
+    if (!level().isClientSide) {
       BlockPos position;
       if (ray.getType() == HitResult.Type.ENTITY) {
         position = ((EntityHitResult) ray).getEntity().blockPosition();
@@ -69,7 +69,7 @@ public class GenericCombEntity extends HoneyCombEntity {
       }
 
       int counter = 15;
-      while (!level.isEmptyBlock(position) && counter > 0) {
+      while (!level().isEmptyBlock(position) && counter > 0) {
         counter--;
         double x = position.getX() + (random.nextDouble() - 0.5d) * 3;
         double y = position.getY() + (random.nextDouble() - 0.5d) * 3;
@@ -77,7 +77,7 @@ public class GenericCombEntity extends HoneyCombEntity {
         position = new BlockPos(x, y, z);
       }
 
-      if (!level.isEmptyBlock(position)) {
+      if (!level().isEmptyBlock(position)) {
         return;
       }
 
@@ -90,7 +90,7 @@ public class GenericCombEntity extends HoneyCombEntity {
         }
       }
 
-      level.addParticle(ModParticles.FALLING_BOOGER.get(), position.getX(), position.getY(), position.getZ(), 0, 0, 0);
+      level().addParticle(ModParticles.FALLING_BOOGER.get(), position.getX(), position.getY(), position.getZ(), 0, 0, 0);
       this.remove();
     }
   }

@@ -1,52 +1,51 @@
 package noobanidus.mods.carrierbees.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.BeeRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+
+
 import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.client.layers.BeeHeldItemLayer;
 import noobanidus.mods.carrierbees.client.model.CarrierBeeModel;
+import noobanidus.mods.carrierbees.client.model.GenericBeeModel;
 import noobanidus.mods.carrierbees.entities.*;
 
-@OnlyIn(Dist.CLIENT)
-public class CarrierBeeRenderer extends MobRenderer<AppleBeeEntity, CarrierBeeModel<AppleBeeEntity>> {
-  private static final ResourceLocation SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/carrier_bee.png");
-  private static final ResourceLocation ANGRY_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/carrier_bee_angry.png");
-  private static final ResourceLocation FUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/fumblebee.png");
-  private static final ResourceLocation FUMBLE_ANGRY_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/fumblebee_angry.png");
-  private static final ResourceLocation BOMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/bomblebee.png");
-  private static final ResourceLocation BOMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/bomblebee_angry.png");
-  private static final ResourceLocation STUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/stumblebee.png");
-  private static final ResourceLocation STUMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/stumblebee_angry.png");
-  private static final ResourceLocation CRUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/crumblebee.png");
-  private static final ResourceLocation CRUMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/crumblebee_angry.png");
-  private static final ResourceLocation DRUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/drumblebee.png");
-  private static final ResourceLocation DRUMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/drumblebee_angry.png");
-  private static final ResourceLocation TUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/tumblebee.png");
-  private static final ResourceLocation TUMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/tumblebee_angry.png");
-  private static final ResourceLocation THIMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/thimblebee.png");
-  private static final ResourceLocation THIMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/thimblebee_angry.png");
-  private static final ResourceLocation JUMBLE_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/jumblebee.png");
-  private static final ResourceLocation JUMBLE_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/jumblebee_angry.png");
-  private static final ResourceLocation BOOGER_SKIN = new ResourceLocation(CarrierBees.MODID, "textures/entity/boogerbee.png");
-  private static final ResourceLocation BOOGER_SKIN_ANGRY = new ResourceLocation(CarrierBees.MODID, "textures/entity/boogerbee_angry.png");
+public class CarrierBeeRenderer extends MobRenderer<AdvancedBee, CarrierBeeModel<AdvancedBee>> {
+  private static final ResourceLocation SKIN = CarrierBees.rl("textures/entity/carrier_bee.png");
+  private static final ResourceLocation ANGRY_SKIN = CarrierBees.rl("textures/entity/carrier_bee_angry.png");
+  private static final ResourceLocation FUMBLE_SKIN = CarrierBees.rl("textures/entity/fumblebee.png");
+  private static final ResourceLocation FUMBLE_ANGRY_SKIN = CarrierBees.rl("textures/entity/fumblebee_angry.png");
+  private static final ResourceLocation BOMBLE_SKIN = CarrierBees.rl("textures/entity/bomblebee.png");
+  private static final ResourceLocation BOMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/bomblebee_angry.png");
+  private static final ResourceLocation STUMBLE_SKIN = CarrierBees.rl("textures/entity/stumblebee.png");
+  private static final ResourceLocation STUMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/stumblebee_angry.png");
+  private static final ResourceLocation CRUMBLE_SKIN = CarrierBees.rl("textures/entity/crumblebee.png");
+  private static final ResourceLocation CRUMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/crumblebee_angry.png");
+  private static final ResourceLocation DRUMBLE_SKIN = CarrierBees.rl("textures/entity/drumblebee.png");
+  private static final ResourceLocation DRUMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/drumblebee_angry.png");
+  private static final ResourceLocation TUMBLE_SKIN = CarrierBees.rl("textures/entity/tumblebee.png");
+  private static final ResourceLocation TUMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/tumblebee_angry.png");
+  private static final ResourceLocation THIMBLE_SKIN = CarrierBees.rl("textures/entity/thimblebee.png");
+  private static final ResourceLocation THIMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/thimblebee_angry.png");
+  private static final ResourceLocation JUMBLE_SKIN = CarrierBees.rl("textures/entity/jumblebee.png");
+  private static final ResourceLocation JUMBLE_SKIN_ANGRY = CarrierBees.rl("textures/entity/jumblebee_angry.png");
+  private static final ResourceLocation BOOGER_SKIN = CarrierBees.rl("textures/entity/boogerbee.png");
+  private static final ResourceLocation BOOGER_SKIN_ANGRY = CarrierBees.rl("textures/entity/boogerbee_angry.png");
 
-  public CarrierBeeRenderer(EntityRenderDispatcher bee, CarrierBeeModel<AppleBeeEntity> model) {
-    super(bee, model, 0.4F);
-    this.addLayer(new BeeHeldItemLayer<>(this));
-  }
-
-  public CarrierBeeRenderer(EntityRenderDispatcher bee) {
-    super(bee, new CarrierBeeModel<>(), 0.4F);
+  public CarrierBeeRenderer(EntityRendererProvider.Context context) {
+    // TODO: Bakity bake bake
+    super(context, new CarrierBeeModel<>(context.bakeLayer(ModelLayers.BEE)), 0.4F);
     this.addLayer(new BeeHeldItemLayer<>(this));
   }
 
   @Override
-  public void render(AppleBeeEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack stack, MultiBufferSource pBuffer, int pPackedLight) {
+  public void render(AdvancedBee pEntity, float pEntityYaw, float pPartialTicks, PoseStack stack, MultiBufferSource pBuffer, int pPackedLight) {
     stack.pushPose();
     float scale = 1.5f;
     if (pEntity instanceof BombleBeeEntity) {
@@ -68,7 +67,7 @@ public class CarrierBeeRenderer extends MobRenderer<AppleBeeEntity, CarrierBeeMo
   }
 
   @Override
-  public ResourceLocation getTextureLocation(AppleBeeEntity bee) {
+  public ResourceLocation getTextureLocation(AdvancedBee bee) {
     if (bee instanceof FumbleBeeEntity) {
       if (bee.isAngry()) {
         return FUMBLE_ANGRY_SKIN;

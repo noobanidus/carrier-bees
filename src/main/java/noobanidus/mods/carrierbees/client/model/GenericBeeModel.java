@@ -1,14 +1,13 @@
-package noobanidus.mods.carrierbees.client.model;// Made with Blockbench 3.8.4
-// Exported for Minecraft version 1.15 - 1.16
-// Paste this class into your mod and generate all required imports
-
+package noobanidus.mods.carrierbees.client.model;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.matrix.MatrixStack;
-import com.mojang.blaze3d.vertex.IVertexBuilder;
-import net.minecraft.client.renderer.entity.model.AgeableModel;
 import net.minecraft.client.model.ModelUtils;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import noobanidus.mods.carrierbees.entities.GenericBeeEntity;
 
@@ -29,100 +28,80 @@ public class GenericBeeModel extends BodyModel<GenericBeeEntity> {
   private final ModelPart cap;
   private float bodyPitch;
 
-  public GenericBeeModel() {
-    texWidth = 64;
-    texHeight = 64;
+  public GenericBeeModel(ModelPart root) {
+    this.rightAntenna = root.getChild("rightAntenna");
+    this.leftAntenna = root.getChild("leftAntenna");
+    this.stinger = root.getChild("stinger");
+    this.rightWing = root.getChild("rightWing");
+    this.leftWing = root.getChild("leftWing");
+    this.frontLegs = root.getChild("frontLegs");
+    this.middleLegs = root.getChild("middleLegs");
+    this.backLegs = root.getChild("backLegs");
+    this.teeth = root.getChild("teeth");
+    this.tutu_up = root.getChild("tutu_up");
+    this.tutu_down = root.getChild("tutu_down");
+    this.tutu_east = root.getChild("tutu_east");
+    this.tutu_west = root.getChild("tutu_west");
+    this.cap = root.getChild("cap");
+  }
 
-    body = new ModelPart(this);
-    body.setPos(0.5F, 19.0F, 0.0F);
-    body.texOffs(0, 0).addBox(-3.5F, -4.0F, -5.0F, 7.0F, 7.0F, 10.0F, 0.0F, false);
+  public static LayerDefinition createBodyLayer() {
+    MeshDefinition meshDefinition = new MeshDefinition();
+    PartDefinition root = meshDefinition.getRoot();
+    PartDefinition bone = root.addOrReplaceChild("bone", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+    PartDefinition body = bone.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0)
+        .addBox(-3.5f, -4.0f, -5.0f, 7.0f, 7.0f, 10.0f), PartPose.offset(0.5f, 19.0f, 0.0f));
 
-    rightAntenna = new ModelPart(this);
-    rightAntenna.setPos(-0.5F, 5.0F, 0.0F);
-    body.addChild(rightAntenna);
-    rightAntenna.texOffs(2, 3).addBox(-2.0F, -9.0F, -8.0F, 1.0F, 2.0F, 3.0F, 0.0F, false);
+    PartDefinition rightAntenna = body.addOrReplaceChild("rightAntenna", CubeListBuilder.create().texOffs(2, 3)
+        .addBox(-2.0f, -9.0f, -8.0f, 1.0f, 2.0f, 3.0f), PartPose.offset(-0.5f, 5.0f, 0.0f));
 
-    leftAntenna = new ModelPart(this);
-    leftAntenna.setPos(-0.5F, 5.0F, 0.0F);
-    body.addChild(leftAntenna);
-    leftAntenna.texOffs(2, 0).addBox(2.0F, -9.0F, -8.0F, 1.0F, 2.0F, 3.0F, 0.0F, false);
+    PartDefinition leftAntenna = body.addOrReplaceChild("leftAntenna", CubeListBuilder.create().texOffs(2, 0)
+        .addBox(2.0f, -9.0f, -8.0f, 1.0f, 2.0f, 3.0f), PartPose.offset(-0.5f, 5.0f, 0.0f));
 
-    stinger = new ModelPart(this);
-    stinger.setPos(0.0F, -1.0F, 1.0F);
-    body.addChild(stinger);
-    stinger.texOffs(26, 7).addBox(0.0F, 0.0F, 4.0F, 0.0F, 1.0F, 2.0F, 0.0F, false);
+    PartDefinition stinger = body.addOrReplaceChild("stinger", CubeListBuilder.create().texOffs(26, 7)
+        .addBox(0.0f, 0.0f, 4.0f, 0.0f, 1.0f, 2.0f), PartPose.offset(0.0f, -1.0f, 1.0f));
 
-    rightWing = new ModelPart(this);
-    rightWing.setPos(-1.5F, -4.0F, -3.0F);
-    body.addChild(rightWing);
-    setRotationAngle(rightWing, 0.2618F, -0.2618F, 0.0F);
-    rightWing.texOffs(0, 18).addBox(-9.0F, 0.0F, 0.0F, 9.0F, 0.0F, 6.0F, 0.0F, false);
+    PartDefinition rightWing = body.addOrReplaceChild("rightWing", CubeListBuilder.create().texOffs(0, 18)
+        .addBox(-9.0f, 0.0f, 0.0f, 9.0f, 0.0f, 6.0f), PartPose.offset(-1.5f, -4.0f, -3.0f));
 
-    leftWing = new ModelPart(this);
-    leftWing.setPos(1.5F, -4.0F, -3.0F);
-    body.addChild(leftWing);
-    setRotationAngle(leftWing, 0.2618F, 0.2618F, 0.0F);
-    leftWing.texOffs(9, 24).addBox(0.0F, 0.0F, 0.0F, 9.0F, 0.0F, 6.0F, 0.0F, false);
+    PartDefinition leftWing = body.addOrReplaceChild("leftWing", CubeListBuilder.create().texOffs(9, 24)
+        .addBox(0.0f, 0.0f, 0.0f, 9.0f, 0.0f, 6.0f), PartPose.offset(1.5f, -4.0f, -3.0f));
 
-    frontLegs = new ModelPart(this);
-    frontLegs.setPos(1.5F, 3.0F, -2.0F);
-    body.addChild(frontLegs);
-    frontLegs.texOffs(26, 1).addBox(-5.0F, 0.0F, 0.0F, 7.0F, 2.0F, 0.0F, 0.0F, false);
+    PartDefinition frontLegs = body.addOrReplaceChild("frontLegs", CubeListBuilder.create().texOffs(26, 1)
+        .addBox(-5.0f, 0.0f, 0.0f, 7.0f, 2.0f, 0.0f), PartPose.offset(1.5f, 3.0f, -2.0f));
 
-    middleLegs = new ModelPart(this);
-    middleLegs.setPos(1.5F, 3.0F, 0.0F);
-    body.addChild(middleLegs);
-    middleLegs.texOffs(26, 3).addBox(-5.0F, 0.0F, 0.0F, 7.0F, 2.0F, 0.0F, 0.0F, false);
+    PartDefinition middleLegs = body.addOrReplaceChild("middleLegs", CubeListBuilder.create().texOffs(26, 3)
+        .addBox(-5.0f, 0.0f, 0.0f, 7.0f, 2.0f, 0.0f), PartPose.offset(1.5f, 3.0f, 0.0f));
 
-    backLegs = new ModelPart(this);
-    backLegs.setPos(1.5F, 3.0F, 2.0F);
-    body.addChild(backLegs);
-    backLegs.texOffs(26, 5).addBox(-5.0F, 0.0F, 0.0F, 7.0F, 2.0F, 0.0F, 0.0F, false);
+    PartDefinition backLegs = body.addOrReplaceChild("backLegs", CubeListBuilder.create().texOffs(26, 5)
+        .addBox(-5.0f, 0.0f, 0.0f, 7.0f, 2.0f, 0.0f), PartPose.offset(1.5f, 3.0f, 2.0f));
 
-    teeth = new ModelPart(this);
-    teeth.setPos(-0.5F, 5.0F, 0.0F);
-    body.addChild(teeth);
-    teeth.texOffs(59, 1).addBox(0.75F, -3.25F, -5.25F, 1.0F, 1.0F, 1.0F, 0.0F, false);
-    teeth.texOffs(59, 1).addBox(0.75F, -2.75F, -5.25F, 1.0F, 1.0F, 1.0F, 0.0F, false);
-    teeth.texOffs(57, 0).addBox(-0.75F, -3.25F, -5.25F, 1.0F, 2.0F, 1.0F, 0.0F, false);
+    PartDefinition teeth = body.addOrReplaceChild("teeth", CubeListBuilder.create().texOffs(59, 1)
+        .addBox(0.75f, -3.25f, -5.25f, 1.0f, 1.0f, 1.0f)
+        .addBox(0.75f, -2.75f, -5.25f, 1.0f, 1.0f, 1.0f).texOffs(57, 0)
+        .addBox(-0.75f, -3.25f, -5.25f, 1.0f, 2.0f, 1.0f), PartPose.offset(-0.5f, 5.0f, 0.0f));
 
-    tutu_up = new ModelPart(this);
-    tutu_up.setPos(0.0F, -4.75F, 5.0F);
-    body.addChild(tutu_up);
-    setRotationAngle(tutu_up, 0.3491F, 0.0F, 0.0F);
-    tutu_up.texOffs(42, 3).addBox(-3.5F, -0.75F, -4.25F, 7.0F, 0.0F, 4.0F, 0.0F, false);
+    PartDefinition tutu_up = body.addOrReplaceChild("tutu_up", CubeListBuilder.create().texOffs(42, 3)
+        .addBox(-3.5f, -0.75f, -4.25f, 7.0f, 0.0f, 4.0f), PartPose.offsetAndRotation(0.0f, -4.75f, 5.0f, 0.3491f, 0f, 0f));
+    PartDefinition tutu_down = body.addOrReplaceChild("tutu_down", CubeListBuilder.create().texOffs(42, 7)
+        .addBox(-3.5f, 0.75f, -4.25f, 7.0f, 0.0f, 4.0f), PartPose.offsetAndRotation(0.0f, 3.75f, 5.0f, -0.3491f, 0f, 0f));
+    PartDefinition tutu_east = body.addOrReplaceChild("tutu_east", CubeListBuilder.create().texOffs(48, 11)
+        .addBox(-0.5f, -3.5f, -4.25f, 0.0f, 7.0f, 4.0f), PartPose.offsetAndRotation(-4.5f, -0.5f, 5.0f, 0.0f, -0.3491f, 0.0f));
+    PartDefinition tutu_west = body.addOrReplaceChild("tutu_west", CubeListBuilder.create().texOffs(56, 11)
+        .addBox(0.75f, -3.5f, -4.25f, 0.0f, 7.0f, 4.0f), PartPose.offsetAndRotation(4.25f, -0.5f, 5.0f, 0.0f, 0.3491f, 0.0f));
 
-    tutu_down = new ModelPart(this);
-    tutu_down.setPos(0.0F, 3.75F, 5.0F);
-    body.addChild(tutu_down);
-    setRotationAngle(tutu_down, -0.3491F, 0.0F, 0.0F);
-    tutu_down.texOffs(42, 7).addBox(-3.5F, 0.75F, -4.25F, 7.0F, 0.0F, 4.0F, 0.0F, false);
-
-    tutu_east = new ModelPart(this);
-    tutu_east.setPos(-4.5F, -0.5F, 5.0F);
-    body.addChild(tutu_east);
-    setRotationAngle(tutu_east, 0.0F, -0.3491F, 0.0F);
-    tutu_east.texOffs(48, 11).addBox(-0.5F, -3.5F, -4.25F, 0.0F, 7.0F, 4.0F, 0.0F, false);
-
-    tutu_west = new ModelPart(this);
-    tutu_west.setPos(4.25F, -0.5F, 5.0F);
-    body.addChild(tutu_west);
-    setRotationAngle(tutu_west, 0.0F, 0.3491F, 0.0F);
-    tutu_west.texOffs(56, 11).addBox(0.75F, -3.5F, -4.25F, 0.0F, 7.0F, 4.0F, 0.0F, false);
-
-    cap = new ModelPart(this);
-    cap.setPos(0.0F, -5.0F, -4.0F);
-    body.addChild(cap);
-    setRotationAngle(cap, 0.0F, -0.2618F, 0.0F);
-    cap.texOffs(50, 22).addBox(-1.5F, 0.0F, -2.25F, 3.0F, 1.0F, 4.0F, 0.0F, false);
-    cap.texOffs(52, 27).addBox(-1.5F, -1.0F, -1.25F, 3.0F, 1.0F, 3.0F, 0.0F, false);
+    PartDefinition cap = body.addOrReplaceChild("cap", CubeListBuilder.create().texOffs(50, 22)
+        .addBox(-1.5f, 0.0f, -2.25f, 3.0f, 1.0f, 4.0f)
+        .texOffs(52, 27)
+        .addBox(-1.5f, -1.0f, -1.25f, 3.0f, 1.0f, 3.0f), PartPose.offsetAndRotation(0.0f, -5.0f, -4.0f, 0.0f, -0.2618f, 0.0f));
+    return LayerDefinition.create(meshDefinition, 64, 64);
   }
 
   @Override
   public void prepareMobModel(GenericBeeEntity entity, float limbSwing, float limbSwingAmount, float partialTicks) {
     super.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
-    this.bodyPitch = entity.getBodyPitch(partialTicks);
-    this.stinger.visible = !entity.hasStung();
+    this.bodyPitch = entity.getRollAmount(partialTicks);
+    this.stinger.visible = true;
   }
 
 
@@ -133,7 +112,7 @@ public class GenericBeeModel extends BodyModel<GenericBeeEntity> {
     this.rightAntenna.xRot = 0.0F;
     this.body.xRot = 0.0F;
     this.body.y = 19.0F;
-    boolean onGround = entity.isOnGround() && entity.getDeltaMovement().lengthSqr() < 1.0E-7D;
+    boolean onGround = entity.onGround() && entity.getDeltaMovement().lengthSqr() < 1.0E-7D;
     float v1;
     if (onGround) {
       this.rightWing.yRot = -0.2618F;

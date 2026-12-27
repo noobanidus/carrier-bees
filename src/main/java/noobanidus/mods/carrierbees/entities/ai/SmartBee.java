@@ -1,12 +1,12 @@
 package noobanidus.mods.carrierbees.entities.ai;
 
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.Path;
 import noobanidus.mods.carrierbees.config.ConfigManager;
-import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
+import noobanidus.mods.carrierbees.entities.AdvancedBee;
 
 public class SmartBee {
   public static CachedPathHolder smartBee(Mob beeEntity, CachedPathHolder cachedPathHolder) {
@@ -14,10 +14,10 @@ public class SmartBee {
         (beeEntity.getDeltaMovement().length() <= 0.05d && cachedPathHolder.pathTimer > 5) ||
         beeEntity.blockPosition().distManhattan(cachedPathHolder.cachedPath.getTarget()) <= 4) {
       BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-      Level world = beeEntity.level;
+      Level world = beeEntity.level();
 
       boolean targeting = beeEntity.getTarget() != null;
-      boolean noSnipe = beeEntity instanceof AppleBeeEntity && ((AppleBeeEntity) beeEntity).noSnipe();
+      boolean noSnipe = beeEntity instanceof AdvancedBee advanced && advanced.noSnipe();
       int maxDistance = noSnipe ? 3 : 5;
       int rand1 = noSnipe ? 11 : 21;
       int rand2 = noSnipe ? 5 : 10;
@@ -27,7 +27,8 @@ public class SmartBee {
       mutable.set(beeEntity.blockPosition());
 
       if (!noSnipe || world.random.nextInt(15) == 0) {
-        for (int attempt = 0; attempt < 11 || beeEntity.blockPosition().distManhattan(mutable) <= maxDistance || (targeting && noSnipe && beeEntity.distanceToSqr(beeEntity.getTarget()) <= targetDistance); attempt++) {
+        for (int attempt = 0; attempt < 11 || beeEntity.blockPosition()
+            .distManhattan(mutable) <= maxDistance || (targeting && noSnipe && beeEntity.distanceToSqr(beeEntity.getTarget()) <= targetDistance); attempt++) {
           // pick a random place to fly to
           mutable.set(beeEntity.blockPosition()).move(
               world.random.nextInt(rand1) - rand2,

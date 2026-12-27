@@ -1,16 +1,22 @@
 package noobanidus.mods.carrierbees.init;
 
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.particles.ParticleType;
 
-import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import noobanidus.mods.carrierbees.CarrierBees;
 
 public class ModParticles {
-  public static final RegistryEntry<SimpleParticleType> DRIPPING_BOOGER = REGISTRATE.simple("dripping_booger", ParticleType.class, () -> new SimpleParticleType(false));
-  public static final RegistryEntry<SimpleParticleType> FALLING_BOOGER = REGISTRATE.simple("falling_booger", ParticleType.class, () -> new SimpleParticleType(false));
-  public static final RegistryEntry<SimpleParticleType> LANDING_BOOGER = REGISTRATE.simple("landing_booger", ParticleType.class, () -> new SimpleParticleType(false));
+  private static final DeferredRegister<ParticleType<?>> REGISTER = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, CarrierBees.MODID);
 
-  public static void load() {
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> DRIPPING_BOOGER = REGISTER.register("dripping_booger", () -> new SimpleParticleType(false));
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FALLING_BOOGER = REGISTER.register("falling_booger", () -> new SimpleParticleType(false));
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LANDING_BOOGER = REGISTER.register("landing_booger", () -> new SimpleParticleType(false));
+
+  public static void register(IEventBus bus) {
+    REGISTER.register(bus);
   }
 }

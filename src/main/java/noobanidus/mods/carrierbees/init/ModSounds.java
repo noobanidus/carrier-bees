@@ -1,36 +1,29 @@
 package noobanidus.mods.carrierbees.init;
 
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.event.RegistryEvent;
 
-import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
+import net.minecraft.client.resources.sounds.Sound;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import noobanidus.mods.carrierbees.CarrierBees;
 
 public class ModSounds {
-  public static RegistryEntry<SoundEvent> SPLOOSH = REGISTRATE.soundEvent("honey_projectile.sploosh").register();
+  private static final DeferredRegister<SoundEvent> REGISTER = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, CarrierBees.MODID);
 
-  public static RegistryEntry<SoundEvent> CRUMBLE = REGISTRATE.soundEvent("crumbled_item").register();
+  public static final DeferredHolder<SoundEvent, SoundEvent> SPLOOSH = REGISTER.register("honey_projectile.sploosh", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("honey_projectile.sploosh")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> CRUMBLE = REGISTER.register("crumbled_item", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("crumbled_item")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_BEE_DIES = REGISTER.register("entity.genericbee.dies", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.genericbee.dies")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_BEE_HURT = REGISTER.register("entity.genericbee.hurt", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.genericbee.hurt")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_BEE_AMBIENT = REGISTER.register("entity.genericbee.ambient", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.genericbee.ambient")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_BEE_LOOP = REGISTER.register("entity.genericbee.loop", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.genericbee.loop")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> GENERIC_BEE_LOOP_AGGRESSIVE = REGISTER.register("entity.genericbee.loop_aggressive", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.genericbee.loop_aggressive")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> BOOGER_BEE_HURT = REGISTER.register("entity.boogerbee.hurt", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.boogerbee.hurt")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> BOOGER_BEE_AMBIENT = REGISTER.register("entity.boogerbee.ambient", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.boogerbee.ambient")));
+  public static final DeferredHolder<SoundEvent, SoundEvent> BOOGER_BEE_DIES = REGISTER.register("entity.boogerbee.dies", () -> SoundEvent.createVariableRangeEvent(CarrierBees.rl("entity.boogerbee.dies")));
 
-  public static RegistryEntry<SoundEvent> BEEHEMOTH_DEATH = REGISTRATE.soundEvent("entity.beehemoth.death").register();
-
-  public static RegistryEntry<SoundEvent> BEEHEMOTH_HURT = REGISTRATE.soundEvent("entity.beehemoth.hurt").register();
-
-  public static RegistryEntry<SoundEvent> GENERIC_BEE_DIES = REGISTRATE.soundEvent("entity.genericbee.dies").register();
-
-  public static RegistryEntry<SoundEvent> GENERIC_BEE_HURT = REGISTRATE.soundEvent("entity.genericbee.hurt").register();
-
-  public static RegistryEntry<SoundEvent> GENERIC_BEE_AMBIENT = REGISTRATE.soundEvent("entity.genericbee.ambient").register();
-
-  public static RegistryEntry<SoundEvent> GENERIC_BEE_LOOP = REGISTRATE.soundEvent("entity.genericbee.loop").register();
-
-  public static RegistryEntry<SoundEvent> GENERIC_BEE_LOOP_AGGRESSIVE = REGISTRATE.soundEvent("entity.genericbee.loop_aggressive").register();
-
-  public static RegistryEntry<SoundEvent> BOOGER_BEE_HURT = REGISTRATE.soundEvent("entity.boogerbee.hurt").register();
-
-  public static RegistryEntry<SoundEvent> BOOGER_BEE_AMBIENT = REGISTRATE.soundEvent("entity.boogerbee.ambient").register();
-
-  public static RegistryEntry<SoundEvent> BOOGER_BEE_DIES = REGISTRATE.soundEvent("entity.boogerbee.dies").register();
-
-  public static void load() {
+  public static void register (IEventBus bus) {
+    REGISTER.register(bus);
   }
 }

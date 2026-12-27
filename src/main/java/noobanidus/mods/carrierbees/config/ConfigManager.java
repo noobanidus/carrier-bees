@@ -3,8 +3,11 @@ package noobanidus.mods.carrierbees.config;
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.electronwill.nightconfig.core.io.WritingMode;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
+
+
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.entities.BoogerBeeEntity;
 import noobanidus.mods.carrierbees.entities.projectiles.ThimbleCombEntity;
@@ -15,28 +18,28 @@ import java.util.Random;
 
 public class ConfigManager {
   private static Random rand = new Random();
-  private static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
+  private static final ModConfigSpec.Builder COMMON_BUILDER = new ModConfigSpec.Builder();
 
-  public static ForgeConfigSpec COMMON_CONFIG;
+  public static ModConfigSpec COMMON_CONFIG;
 
-  private static ForgeConfigSpec.BooleanValue IMPROVE_AI;
-  private static ForgeConfigSpec.DoubleValue HONEYCOMB_DAMAGE;
-  private static ForgeConfigSpec.DoubleValue EXPLOSION_DAMAGE;
-  private static ForgeConfigSpec.DoubleValue EXPLOSION_SIZE;
-  private static ForgeConfigSpec.IntValue HONEYCOMB_SLOW;
-  private static ForgeConfigSpec.BooleanValue ALWAYS_ANGRY;
-  private static ForgeConfigSpec.DoubleValue HONEYCOMB_SIZE;
-  private static ForgeConfigSpec.BooleanValue STING_KILLS;
-  private static ForgeConfigSpec.IntValue DAMAGE_AMOUNT;
-  private static ForgeConfigSpec.DoubleValue DAMAGE_CHANCE;
-  private static ForgeConfigSpec.BooleanValue NICE_MODE;
-  private static ForgeConfigSpec.IntValue FUMBLE_CHANCE;
-  private static ForgeConfigSpec.IntValue DRUMBLE_CHANCE;
-  private static ForgeConfigSpec.DoubleValue DRABBLEBEE_CHANCE;
-  private static ForgeConfigSpec.IntValue AI_HEIGHT;
-  private static ForgeConfigSpec.BooleanValue ADDITIONAL_THIMBLEBEES;
-  private static ForgeConfigSpec.BooleanValue EFFECTS_PERSIST;
-  private static ForgeConfigSpec.BooleanValue SNIPER_MODE;
+  private static ModConfigSpec.BooleanValue IMPROVE_AI;
+  private static ModConfigSpec.DoubleValue HONEYCOMB_DAMAGE;
+  private static ModConfigSpec.DoubleValue EXPLOSION_DAMAGE;
+  private static ModConfigSpec.DoubleValue EXPLOSION_SIZE;
+  private static ModConfigSpec.IntValue HONEYCOMB_SLOW;
+  private static ModConfigSpec.BooleanValue ALWAYS_ANGRY;
+  private static ModConfigSpec.DoubleValue HONEYCOMB_SIZE;
+  private static ModConfigSpec.BooleanValue STING_KILLS;
+  private static ModConfigSpec.IntValue DAMAGE_AMOUNT;
+  private static ModConfigSpec.DoubleValue DAMAGE_CHANCE;
+  private static ModConfigSpec.BooleanValue NICE_MODE;
+  private static ModConfigSpec.IntValue FUMBLE_CHANCE;
+  private static ModConfigSpec.IntValue DRUMBLE_CHANCE;
+  private static ModConfigSpec.DoubleValue DRABBLEBEE_CHANCE;
+  private static ModConfigSpec.IntValue AI_HEIGHT;
+  private static ModConfigSpec.BooleanValue ADDITIONAL_THIMBLEBEES;
+  private static ModConfigSpec.BooleanValue EFFECTS_PERSIST;
+  private static ModConfigSpec.BooleanValue SNIPER_MODE;
 
   private static int always_angry = -1;
   private static float honeycomb_damage = -1;
@@ -187,7 +190,7 @@ public class ConfigManager {
     return honeycomb_size * 2;
   }
 
-  public static ForgeConfigSpec.ConfigValue<List<? extends String>> COMMANDS;
+  public static ModConfigSpec.ConfigValue<List<? extends String>> COMMANDS;
 
   static {
     COMMON_BUILDER.push("carrier bees");
@@ -228,12 +231,6 @@ public class ConfigManager {
     COMMON_CONFIG = COMMON_BUILDER.build();
   }
 
-  public static void loadConfig(ForgeConfigSpec spec, Path path) {
-    CommentedFileConfig configData = CommentedFileConfig.builder(path).sync().autosave().writingMode(WritingMode.REPLACE).build();
-    configData.load();
-    spec.setConfig(configData);
-  }
-
   public static String getCommand() {
     List<? extends String> COMMAND_LIST = COMMANDS.get();
 
@@ -244,9 +241,8 @@ public class ConfigManager {
     return COMMAND_LIST.get(rand.nextInt(COMMAND_LIST.size()));
   }
 
-  public static void configReloaded(ModConfig.Reloading event) {
+  public static void configReloaded(ModConfigEvent.Reloading event) {
     if (event.getConfig().getType() == ModConfig.Type.COMMON) {
-      COMMON_CONFIG.setConfig(event.getConfig().getConfigData());
       honeycomb_damage = -1;
       explosion_damage = -1;
       explosion_size = -1;

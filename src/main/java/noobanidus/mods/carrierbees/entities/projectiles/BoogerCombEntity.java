@@ -1,7 +1,5 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ItemSupplier;
@@ -15,13 +13,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.util.math.shapes.VoxelShape;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.level().Level;
+
+
 import noobanidus.mods.carrierbees.config.ConfigManager;
-import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
-import noobanidus.mods.carrierbees.entities.IAppleBee;
+import noobanidus.mods.carrierbees.entities.IAdvancedBee;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
 import noobanidus.mods.carrierbees.init.ModParticles;
@@ -30,10 +26,6 @@ import noobanidus.mods.carrierbees.init.ModSounds;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@OnlyIn(
-    value = Dist.CLIENT,
-    _interface = ItemSupplier.class
-)
 public class BoogerCombEntity extends HoneyCombEntity {
   private static ItemStack BOOGER_COMB = ItemStack.EMPTY;
 
@@ -66,12 +58,12 @@ public class BoogerCombEntity extends HoneyCombEntity {
     } else if (raytraceresult$type == HitResult.Type.BLOCK) {
       this.onHitBlock((BlockHitResult) ray);
     }
-    if (!level.isClientSide()) {
+    if (!level().isClientSide()) {
       if (ray.getType() == HitResult.Type.ENTITY) {
         EntityHitResult ray2 = (EntityHitResult) ray;
         Entity entity = ray2.getEntity();
         Entity shootingEntity = this.getOwner();
-        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAppleBee) && !(entity instanceof Bee)) {
+        if ((entity != this || entity != shootingEntity) && entity instanceof LivingEntity && !(entity instanceof IAdvancedBee) && !(entity instanceof Bee)) {
           LivingEntity living = (LivingEntity) ray2.getEntity();
           DamageSource source;
           if (shootingEntity instanceof LivingEntity) {
@@ -81,20 +73,20 @@ public class BoogerCombEntity extends HoneyCombEntity {
           }
           living.hurt(source, ConfigManager.getHoneycombDamage(shootingEntity));
           double val = ConfigManager.getHoneycombSize();
-          List<LivingEntity> list = this.level.getEntities(living, this.getBoundingBox().inflate(val, val, val)).stream().filter(o -> o instanceof LivingEntity).map(o -> (LivingEntity) o).collect(Collectors.toList());
-          level.addParticle(ModParticles.FALLING_BOOGER.get(), living.getX(), living.getY(), living.getZ(), 0, 0, 0);
-          level.playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
+          List<LivingEntity> list = this.level().getEntities(living, this.getBoundingBox().inflate(val, val, val)).stream().filter(o -> o instanceof LivingEntity).map(o -> (LivingEntity) o).collect(Collectors.toList());
+          level().addParticle(ModParticles.FALLING_BOOGER.get(), living.getX(), living.getY(), living.getZ(), 0, 0, 0);
+          level().playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
           for (LivingEntity l : list) {
             if (l == shootingEntity || l instanceof AppleBeeEntity || l instanceof Bee) {
               continue;
             }
             l.hurt(source, ConfigManager.getHoneycombDamage(shootingEntity));
-            level.addParticle(ModParticles.FALLING_BOOGER.get(), l.getX(), l.getY(), l.getZ(), 0, 0, 0);
+            level().addParticle(ModParticles.FALLING_BOOGER.get(), l.getX(), l.getY(), l.getZ(), 0, 0, 0);
           }
         }
       }
     }
-    if (!level.isClientSide) {
+    if (!level().isClientSide) {
       this.remove();
     }
   }

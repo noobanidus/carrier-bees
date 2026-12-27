@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.CrumbleCombEntity;
 
-public class CrumbleBeeEntity extends AppleBeeEntity {
+public class CrumbleBeeEntity extends AdvancedBee{
   public CrumbleBeeEntity(EntityType<? extends CrumbleBeeEntity> type, Level world) {
     super(type, world);
   }
@@ -23,9 +23,9 @@ public class CrumbleBeeEntity extends AppleBeeEntity {
 
   @Override
   public void aiStep() {
-    if (this.level.isClientSide && random.nextInt(2) == 0) {
+    if (this.level().isClientSide && random.nextInt(2) == 0) {
       for (int i = 0; i < 4; ++i) {
-        this.level.addParticle(ParticleTypes.ASH, this.getRandomX(0.5D), this.getRandomY() - 0.25D, this.getRandomZ(0.5D), (this.random.nextDouble() - 0.5D) * 2.0D, -this.random.nextDouble(), (this.random.nextDouble() - 0.5D) * 2.0D);
+        this.level().addParticle(ParticleTypes.ASH, this.getRandomX(0.5D), this.getRandomY() - 0.25D, this.getRandomZ(0.5D), (this.random.nextDouble() - 0.5D) * 2.0D, -this.random.nextDouble(), (this.random.nextDouble() - 0.5D) * 2.0D);
       }
     }
     super.aiStep();
@@ -41,7 +41,7 @@ public class CrumbleBeeEntity extends AppleBeeEntity {
 
     @Override
     public boolean canUse() {
-      return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
+      return this.parentEntity.getTarget() != null;
     }
 
     @Override
@@ -51,7 +51,7 @@ public class CrumbleBeeEntity extends AppleBeeEntity {
 
     @Override
     public boolean canContinueToUse() {
-      return this.parentEntity.isAngry();
+      return true;
     }
 
     @Override
@@ -67,8 +67,8 @@ public class CrumbleBeeEntity extends AppleBeeEntity {
       if (livingentity == null) {
         return;
       }
-      if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.canSee(livingentity)) {
-        Level world = this.parentEntity.level;
+      if (livingentity.distanceToSqr(this.parentEntity) < 400D && this.parentEntity.hasLineOfSight(livingentity)) {
+        Level world = this.parentEntity.level();
         ++this.attackTimer;
         if (this.attackTimer == 20) {
           double d2 = livingentity.getX() - this.parentEntity.getX();

@@ -1,29 +1,27 @@
 package noobanidus.mods.carrierbees.init;
 
-import com.tterrag.registrate.util.entry.RegistryEntry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffect;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.effects.*;
 
-import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
-
 public class ModEffects {
-  public static final RegistryEntry<FumbleEffect> FUMBLE = REGISTRATE.effect("fumble", FumbleEffect::new).register();
+  private static final DeferredRegister<MobEffect> REGISTER = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, CarrierBees.MODID);
 
-  public static final RegistryEntry<ExplosiveEffect> EXPLOSIVE = REGISTRATE.effect("explosive", ExplosiveEffect::new).register();
+  public static final DeferredHolder<MobEffect, FumbleEffect> FUMBLE = REGISTER.register("fumble", FumbleEffect::new);
+  public static final DeferredHolder<MobEffect, InstantExplosiveEffect> EXPLOSIVE = REGISTER.register("explosive", InstantExplosiveEffect::new);
+  public static final DeferredHolder<MobEffect, StumbleEffect> STUMBLE = REGISTER.register("stumble", StumbleEffect::new);
+  public static final DeferredHolder<MobEffect, CrumbleEffect> CRUMBLE = REGISTER.register("crumble", CrumbleEffect::new);
+  public static final DeferredHolder<MobEffect, DrumbleEffect> DRUMBLE = REGISTER.register("drumble", DrumbleEffect::new);
+  public static final DeferredHolder<MobEffect, TumbleEffect> TUMBLE = REGISTER.register("tumble", TumbleEffect::new);
+  public static final DeferredHolder<MobEffect, ThimbleEffect> THIMBLE = REGISTER.register("thimble", ThimbleEffect::new);
+  public static final DeferredHolder<MobEffect, JumbleEffect> JUMBLE = REGISTER.register("jumble", JumbleEffect::new);
+  public static final DeferredHolder<MobEffect, GenericEffect> GENERIC = REGISTER.register("generic", GenericEffect::new);
 
-  public static final RegistryEntry<StumbleEffect> STUMBLE = REGISTRATE.effect("stumble", StumbleEffect::new).register();
-
-  public static final RegistryEntry<CrumbleEffect> CRUMBLE = REGISTRATE.effect("crumble", CrumbleEffect::new).register();
-
-  public static final RegistryEntry<DrumbleEffect> DRUMBLE = REGISTRATE.effect("drumble", DrumbleEffect::new).register();
-
-  public static final RegistryEntry<TumbleEffect> TUMBLE = REGISTRATE.effect("tumble", TumbleEffect::new).register();
-
-  public static final RegistryEntry<ThimbleEffect> THIMBLE = REGISTRATE.effect("thimble", ThimbleEffect::new).register();
-
-  public static final RegistryEntry<JumbleEffect> JUMBLE = REGISTRATE.effect("jumble", JumbleEffect::new).register();
-
-  public static final RegistryEntry<GenericEffect> GENERIC = REGISTRATE.effect("generic", GenericEffect::new).register();
-
-  public static void load() {
+  public static void register (IEventBus bus) {
+    REGISTER.register(bus);
   }
 }

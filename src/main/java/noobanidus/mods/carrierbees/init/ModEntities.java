@@ -1,30 +1,27 @@
 package noobanidus.mods.carrierbees.init;
 
-import com.tterrag.registrate.util.LazySpawnEggItem;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Items;
-import net.minecraft.loot.*;
-import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.entities.*;
 import noobanidus.mods.carrierbees.entities.projectiles.*;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static noobanidus.mods.carrierbees.CarrierBees.REGISTRATE;
-
-import net.minecraft.world.level.storage.loot.ConstantIntValue;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.RandomValueBounds;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-
 public class ModEntities {
-  public static RegistryEntry<EntityType<CarrierBeeEntity>> CARRIER_BEE = REGISTRATE.entity("carrier_bee", CarrierBeeEntity::new, MobCategory.CREATURE)
+  private static DeferredRegister<EntityType<?>> REGISTER = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, CarrierBees.MODID);
+
+  public static final DeferredHolder<EntityType<?>, EntityType<CarrierBeeEntity>> CARRIER_BEE = REGISTER.register("carrier_bee", () -> EntityType.Builder.of(CarrierBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.9F, 0.8F).build(""));
+
+/*  public static RegistryEntry<EntityType<CarrierBeeEntity>> CARRIER_BEE = REGISTRATE.entity("carrier_bee", CarrierBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -36,9 +33,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<FumbleBeeEntity>> FUMBLE_BEE = REGISTRATE.entity("fumble_bee", FumbleBeeEntity::new, MobCategory.CREATURE)
+  // Fumble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<FumbleBeeEntity>> FUMBLE_BEE = REGISTER.register("fumble_bee", () -> EntityType.Builder.of(FumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.9F, 0.8F).build(""));
+
+/*  public static RegistryEntry<EntityType<FumbleBeeEntity>> FUMBLE_BEE = REGISTRATE.entity("fumble_bee", FumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -50,9 +51,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<BombleBeeEntity>> BOMBLE_BEE = REGISTRATE.entity("bomble_bee", BombleBeeEntity::new, MobCategory.CREATURE)
+  // Bomble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<BombleBeeEntity>> BOMBLE_BEE = REGISTER.register("bomble_bee", () -> EntityType.Builder.of(BombleBeeEntity::new, MobCategory.CREATURE)
+      .sized(1.0F, 0.9F).build(""));
+
+/*  public static RegistryEntry<EntityType<BombleBeeEntity>> BOMBLE_BEE = REGISTRATE.entity("bomble_bee", BombleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(1.0F, 0.9F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -64,9 +69,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<StumbleBeeEntity>> STUMBLE_BEE = REGISTRATE.entity("stumble_bee", StumbleBeeEntity::new, MobCategory.CREATURE)
+  // Stumble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<StumbleBeeEntity>> STUMBLE_BEE = REGISTER.register("stumble_bee", () -> EntityType.Builder.of(StumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.9F, 0.8F).build(""));
+
+/*  public static RegistryEntry<EntityType<StumbleBeeEntity>> STUMBLE_BEE = REGISTRATE.entity("stumble_bee", StumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.9F, 0.8F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -78,8 +87,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
+  // Crumble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<CrumbleBeeEntity>> CRUMBLE_BEE = REGISTER.register("crumble_bee", () -> EntityType.Builder.of(CrumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(1.3F, 1.2F).build(""));
+
+/*
   public static RegistryEntry<EntityType<CrumbleBeeEntity>> CRUMBLE_BEE = REGISTRATE.entity("crumble_bee", CrumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(1.3F, 1.2F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
@@ -92,9 +106,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<DrumbleBeeEntity>> DRUMBLE_BEE = REGISTRATE.entity("drumble_bee", DrumbleBeeEntity::new, MobCategory.CREATURE)
+  // Drumble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<DrumbleBeeEntity>> DRUMBLE_BEE = REGISTER.register("drumble_bee", () -> EntityType.Builder.of(DrumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(2.F, 2F).build(""));
+
+/*  public static RegistryEntry<EntityType<DrumbleBeeEntity>> DRUMBLE_BEE = REGISTRATE.entity("drumble_bee", DrumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(2.F, 2F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -106,9 +124,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<TumbleBeeEntity>> TUMBLE_BEE = REGISTRATE.entity("tumble_bee", TumbleBeeEntity::new, MobCategory.CREATURE)
+  // Tumble bee
+  public static DeferredHolder<EntityType<?>, EntityType<TumbleBeeEntity>> TUMBLE_BEE = REGISTER.register("tumble_bee", () -> EntityType.Builder.of(TumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.8F, 0.7F).build(""));
+
+/*  public static RegistryEntry<EntityType<TumbleBeeEntity>> TUMBLE_BEE = REGISTRATE.entity("tumble_bee", TumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -120,9 +142,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<ThimbleBeeEntity>> THIMBLE_BEE = REGISTRATE.entity("thimble_bee", ThimbleBeeEntity::new, MobCategory.CREATURE)
+  // Thimble bee
+  public static DeferredHolder<EntityType<?>, EntityType<ThimbleBeeEntity>> THIMBLE_BEE = REGISTER.register("thimble_bee", () -> EntityType.Builder.of(ThimbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.45F, 0.35F).build(""));
+
+/*  public static RegistryEntry<EntityType<ThimbleBeeEntity>> THIMBLE_BEE = REGISTRATE.entity("thimble_bee", ThimbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.45F, 0.35F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -134,9 +160,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<JumbleBeeEntity>> JUMBLE_BEE = REGISTRATE.entity("jumble_bee", JumbleBeeEntity::new, MobCategory.CREATURE)
+  // Jumble bee
+  public static DeferredHolder<EntityType<?>, EntityType<JumbleBeeEntity>> JUMBLE_BEE = REGISTER.register("jumble_bee", () -> EntityType.Builder.of(JumbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.8F, 0.7F).build(""));
+
+/*  public static RegistryEntry<EntityType<JumbleBeeEntity>> JUMBLE_BEE = REGISTRATE.entity("jumble_bee", JumbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -148,9 +178,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<GenericBeeEntity>> GENERIC_BEE = REGISTRATE.entity("generic_bee", GenericBeeEntity::new, MobCategory.CREATURE)
+  // Generic bee
+  public static DeferredHolder<EntityType<?>, EntityType<GenericBeeEntity>> GENERIC_BEE = REGISTER.register("generic_bee", () -> EntityType.Builder.of(GenericBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.8F, 0.7F).build(""));
+
+/*  public static RegistryEntry<EntityType<GenericBeeEntity>> GENERIC_BEE = REGISTRATE.entity("generic_bee", GenericBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -162,9 +196,13 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<BoogerBeeEntity>> BOOGER_BEE = REGISTRATE.entity("booger_bee", BoogerBeeEntity::new, MobCategory.CREATURE)
+  // Booger bee
+  public static final DeferredHolder<EntityType<?>, EntityType<BoogerBeeEntity>> BOOGER_BEE = REGISTER.register("booger_bee", () -> EntityType.Builder.of(BoogerBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.45F, 0.35F).build(""));
+
+/*  public static RegistryEntry<EntityType<BoogerBeeEntity>> BOOGER_BEE = REGISTRATE.entity("booger_bee", BoogerBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.45F, 0.35F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()
               .withPool(LootPool.lootPool()
@@ -176,21 +214,20 @@ public class ModEntities {
               )
           )
       )
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<BeehemothEntity>> BEEHEMOTH = REGISTRATE.entity("beehemoth", BeehemothEntity::new, MobCategory.CREATURE)
-      .properties(o -> o.sized(1.2f, 1.2f))
-      .loot((p, e) -> p.add(e, LootTable.lootTable()))
-      .register();
+  // Drabble bee
+  public static final DeferredHolder<EntityType<?>, EntityType<DrabbleBeeEntity>> DRABBLE_BEE = REGISTER.register("drabble_bee", () -> EntityType.Builder.of(DrabbleBeeEntity::new, MobCategory.CREATURE)
+      .sized(0.8F, 0.7F).build(""));
 
-  public static RegistryEntry<EntityType<DrabbleBeeEntity>> DRABBLE_BEE = REGISTRATE.entity("drabble_bee", DrabbleBeeEntity::new, MobCategory.CREATURE)
+/*  public static RegistryEntry<EntityType<DrabbleBeeEntity>> DRABBLE_BEE = REGISTRATE.entity("drabble_bee", DrabbleBeeEntity::new, MobCategory.CREATURE)
       .properties(o -> o.sized(0.8F, 0.7F))
       .loot((p, e) -> p.add(e, LootTable.lootTable()))
-      .register();
+      .register();*/
 
   public static List<ResourceLocation> SUMMONABLES = Arrays.asList(CARRIER_BEE.getId(), FUMBLE_BEE.getId(), BOMBLE_BEE.getId(), STUMBLE_BEE.getId(), CRUMBLE_BEE.getId(), DRUMBLE_BEE.getId(), TUMBLE_BEE.getId(), THIMBLE_BEE.getId(), JUMBLE_BEE.getId());
 
-  public static RegistryEntry<LazySpawnEggItem<CarrierBeeEntity>> CARRIER_BEE_EGG = REGISTRATE.item("carrier_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(CARRIER_BEE, 0xedc343, 0x43241b, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
+/*  public static RegistryEntry<LazySpawnEggItem<CarrierBeeEntity>> CARRIER_BEE_EGG = REGISTRATE.item("carrier_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(CARRIER_BEE, 0xedc343, 0x43241b, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
 
   public static RegistryEntry<LazySpawnEggItem<BombleBeeEntity>> BOMBLE_BEE_EGG = REGISTRATE.item("bomble_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(BOMBLE_BEE, 0xedc343, 0xf94d38, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
 
@@ -214,56 +251,107 @@ public class ModEntities {
 
   public static RegistryEntry<LazySpawnEggItem<BeehemothEntity>> BEEHEMOTH_EGG = REGISTRATE.item("beehemoth_spawn_egg", (b) -> new LazySpawnEggItem<>(BEEHEMOTH, 0xed8a82, 0xe336a7, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
 
-  public static RegistryEntry<LazySpawnEggItem<DrabbleBeeEntity>> DRABBLE_BEE_EGG = REGISTRATE.item("drabble_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(DRABBLE_BEE, 0x4bc1d1, 0xe33e14, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();
+  public static RegistryEntry<LazySpawnEggItem<DrabbleBeeEntity>> DRABBLE_BEE_EGG = REGISTRATE.item("drabble_bee_spawn_egg", (b) -> new LazySpawnEggItem<>(DRABBLE_BEE, 0x4bc1d1, 0xe33e14, b)).model((ctx, prov) -> prov.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"))).register();*/
 
-  public static RegistryEntry<EntityType<HoneyCombEntity>> HONEY_COMB_PROJECTILE = REGISTRATE.<HoneyCombEntity>entity("honey_comb_projectile", HoneyCombEntity::new, MobCategory.MISC)
+  // Honey comb projectile
+  public static final DeferredHolder<EntityType<?>, EntityType<HoneyCombEntity>> HONEY_COMB_PROJECTILE = REGISTER.register("honey_comb_projectile", () -> EntityType.Builder.<HoneyCombEntity>of(HoneyCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<HoneyCombEntity>> HONEY_COMB_PROJECTILE = REGISTRATE.<HoneyCombEntity>entity("honey_comb_projectile", HoneyCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<BombEntity>> BOMB_PROJECTILE = REGISTRATE.<BombEntity>entity("bomb_projectile", BombEntity::new, MobCategory.MISC)
+  // Bomb
+  public static final DeferredHolder<EntityType<?>, EntityType<BombEntity>> BOMB_PROJECTILE = REGISTER.register("bomb_projectile", () -> EntityType.Builder.<BombEntity>of(BombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<BombEntity>> BOMB_PROJECTILE = REGISTRATE.<BombEntity>entity("bomb_projectile", BombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<FumbleCombEntity>> FUMBLE_COMB_PROJECTILE = REGISTRATE.<FumbleCombEntity>entity("fumble_comb_entity", FumbleCombEntity::new, MobCategory.MISC)
+  // Fumble comb projectile
+  public static final DeferredHolder<EntityType<?>, EntityType<FumbleCombEntity>> FUMBLE_COMB_PROJECTILE = REGISTER.register("fumble_comb_projectile", () -> EntityType.Builder.<FumbleCombEntity>of(FumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<FumbleCombEntity>> FUMBLE_COMB_PROJECTILE = REGISTRATE.<FumbleCombEntity>entity("fumble_comb_entity", FumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<StumbleCombEntity>> STUMBLE_COMB_PROJECTILE = REGISTRATE.<StumbleCombEntity>entity("stumble_comb_entity", StumbleCombEntity::new, MobCategory.MISC)
+  // Stumble
+  public static final DeferredHolder<EntityType<?>, EntityType<StumbleCombEntity>> STUMBLE_COMB_PROJECTILE = REGISTER.register("stumble_comb_projectile", () -> EntityType.Builder.<StumbleCombEntity>of(StumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<StumbleCombEntity>> STUMBLE_COMB_PROJECTILE = REGISTRATE.<StumbleCombEntity>entity("stumble_comb_entity", StumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<CrumbleCombEntity>> CRUMBLE_COMB_PROJECTILE = REGISTRATE.<CrumbleCombEntity>entity("crumble_comb_entity", CrumbleCombEntity::new, MobCategory.MISC)
+  // Crumble
+  public static final DeferredHolder<EntityType<?>, EntityType<CrumbleCombEntity>> CRUMBLE_COMB_PROJECTILE = REGISTER.register("crumble_comb_projectile", () -> EntityType.Builder.<CrumbleCombEntity>of(CrumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<CrumbleCombEntity>> CRUMBLE_COMB_PROJECTILE = REGISTRATE.<CrumbleCombEntity>entity("crumble_comb_entity", CrumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<DrumbleCombEntity>> DRUMBLE_COMB_PROJECTILE = REGISTRATE.<DrumbleCombEntity>entity("drumble_comb_entity", DrumbleCombEntity::new, MobCategory.MISC)
+  // Drumble
+  public static final DeferredHolder<EntityType<?>, EntityType<DrumbleCombEntity>> DRUMBLE_COMB_PROJECTILE = REGISTER.register("drumble_comb_projectile", () -> EntityType.Builder.<DrumbleCombEntity>of(DrumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<DrumbleCombEntity>> DRUMBLE_COMB_PROJECTILE = REGISTRATE.<DrumbleCombEntity>entity("drumble_comb_entity", DrumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<TumbleCombEntity>> TUMBLE_COMB_PROJECTILE = REGISTRATE.<TumbleCombEntity>entity("tumble_comb_entity", TumbleCombEntity::new, MobCategory.MISC)
+  // Tumble
+  public static final DeferredHolder<EntityType<?>, EntityType<TumbleCombEntity>> TUMBLE_COMB_PROJECTILE = REGISTER.register("tumble_comb_projectile", () -> EntityType.Builder.<TumbleCombEntity>of(TumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<TumbleCombEntity>> TUMBLE_COMB_PROJECTILE = REGISTRATE.<TumbleCombEntity>entity("tumble_comb_entity", TumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<ThimbleCombEntity>> THIMBLE_COMB_PROJECTILE = REGISTRATE.<ThimbleCombEntity>entity("thimble_comb_entity", ThimbleCombEntity::new, MobCategory.MISC)
+  // Thimble
+  public static final DeferredHolder<EntityType<?>, EntityType<ThimbleCombEntity>> THIMBLE_COMB_PROJECTILE = REGISTER.register("thimble_comb_projectile", () -> EntityType.Builder.<ThimbleCombEntity>of(ThimbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<ThimbleCombEntity>> THIMBLE_COMB_PROJECTILE = REGISTRATE.<ThimbleCombEntity>entity("thimble_comb_entity", ThimbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<JumbleCombEntity>> JUMBLE_COMB_PROJECTILE = REGISTRATE.<JumbleCombEntity>entity("jumble_comb_entity", JumbleCombEntity::new, MobCategory.MISC)
+  // Jumble
+  public static final DeferredHolder<EntityType<?>, EntityType<JumbleCombEntity>> JUMBLE_COMB_PROJECTILE = REGISTER.register("jumble_comb_projectile", () -> EntityType.Builder.<JumbleCombEntity>of(JumbleCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<JumbleCombEntity>> JUMBLE_COMB_PROJECTILE = REGISTRATE.<JumbleCombEntity>entity("jumble_comb_entity", JumbleCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<GenericCombEntity>> GENERIC_COMB_PROJECTILE = REGISTRATE.<GenericCombEntity>entity("generic_comb_entity", GenericCombEntity::new, MobCategory.MISC)
+  // Generic
+  public static final DeferredHolder<EntityType<?>, EntityType<GenericCombEntity>> GENERIC_COMB_PROJECTILE = REGISTER.register("generic_comb_projectile", () -> EntityType.Builder.<GenericCombEntity>of(GenericCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<GenericCombEntity>> GENERIC_COMB_PROJECTILE v= REGISTRATE.<GenericCombEntity>entity("generic_comb_entity", GenericCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
-  public static RegistryEntry<EntityType<BucketEntity>> BUCKET_PROJECTILE = REGISTRATE.<BucketEntity>entity("bucket_entity", BucketEntity::new, MobCategory.MISC)
+  // Bucket
+  public static final DeferredHolder<EntityType<?>, EntityType<BucketEntity>> BUCKET_PROJECTILE = REGISTER.register("bucket_projectile", () -> EntityType.Builder.<BucketEntity>of(BucketEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*  public static RegistryEntry<EntityType<BucketEntity>> BUCKET_PROJECTILE = REGISTRATE.<BucketEntity>entity("bucket_entity", BucketEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
-      .register();
+      .register();*/
 
+  // Booger
+  public static final DeferredHolder<EntityType<?>, EntityType<BoogerCombEntity>> BOOGER_COMB_PROJECTILE = REGISTER.register("booger_comb_projectile", () -> EntityType.Builder.<BoogerCombEntity>of(BoogerCombEntity::new, MobCategory.MISC)
+      .sized(1.0f, 1.0f).noSummon().build(""));
+
+/*
   public static RegistryEntry<EntityType<BoogerCombEntity>> BOOGER_COMB_PROJECTILE = REGISTRATE.<BoogerCombEntity>entity("booger_comb_entity", BoogerCombEntity::new, MobCategory.MISC)
       .properties(o -> o.sized(1.0f, 1.0f).noSummon())
       .register();
+*/
 
-  public static void load() {
+  public static void register(IEventBus bus) {
+    REGISTER.register(bus);
   }
 }

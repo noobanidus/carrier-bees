@@ -5,21 +5,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.model.AgeableModel;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import com.mojang.math.Quaternion;
-import com.mojang.math.Vector3f;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+
+
 import noobanidus.mods.carrierbees.client.model.BodyModel;
-import noobanidus.mods.carrierbees.client.model.CarrierBeeModel;
-import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
 
 @SuppressWarnings("deprecation")
-@OnlyIn(Dist.CLIENT)
 public class BeeHeldItemLayer<T extends Animal, M extends BodyModel<T>> extends RenderLayer<T, M> {
   public BeeHeldItemLayer(RenderLayerParent<T, M> bee) {
     super(bee);
