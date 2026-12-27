@@ -9,9 +9,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import noobanidus.mods.carrierbees.CarrierBees;
+
+import java.util.Collection;
 
 
 public class ModItems {
@@ -117,6 +120,23 @@ public class ModItems {
             .save(p, CarrierBees.rl("royal_jelly"));
       })
       .register();*/
+
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> CARRIER_BEE_EGG = REGISTER.register("carrier_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.CARRIER_BEE, 0xedc343, 0x43241b, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> BOMBLE_BEE_EGG = REGISTER.register("bomble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BOMBLE_BEE, 0xedc343, 0xf94d38, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> FUMBLE_BEE_EGG = REGISTER.register("fumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.FUMBLE_BEE, 0xedc343, 0x6eae08, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> STUMBLE_BEE_EGG = REGISTER.register("stumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.STUMBLE_BEE, 0xd01adb, 0xcf97b5, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> CRUMBLE_BEE_EGG = REGISTER.register("crumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.CRUMBLE_BEE, 0xeecf98, 0xa0814a, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> DRUMBLE_BEE_EGG = REGISTER.register("drumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRUMBLE_BEE, 0xd8d2c0, 0x640000, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> TUMBLE_BEE_EGG = REGISTER.register("tumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.TUMBLE_BEE, 0xb974c2, 0x212373, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> THIMBLE_BEE_EGG = REGISTER.register("thimble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.THIMBLE_BEE, 0x2f363f, 0xd7d8d0, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> JUMBLE_BEE_EGG = REGISTER.register("jumble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JUMBLE_BEE, 0xff00de, 0x510042, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> GENERIC_BEE_EGG = REGISTER.register("generic_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GENERIC_BEE, 0xc8ff00, 0x160a82, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> BOOGER_BEE_EGG = REGISTER.register("booger_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BOOGER_BEE, 0xc7b086, 0xe5b660, new Item.Properties()));
+  public static final DeferredHolder<Item, DeferredSpawnEggItem> DRABBLE_BEE_EGG = REGISTER.register("drabble_bee_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRABBLE_BEE, 0x4bc1d1, 0xe33e14, new Item.Properties()));
+
+  public static Collection<DeferredHolder<Item, ? extends Item>> getEntries() {
+    return REGISTER.getEntries();
+  }
 
   public static void register (IEventBus bus) {
     REGISTER.register(bus);

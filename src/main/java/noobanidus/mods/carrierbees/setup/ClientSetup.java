@@ -10,9 +10,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import noobanidus.mods.carrierbees.CarrierBees;
+import noobanidus.mods.carrierbees.client.model.DrabbleBeeModel;
 import noobanidus.mods.carrierbees.client.model.GenericBeeModel;
 import noobanidus.mods.carrierbees.client.particle.BoogerParticle;
 import noobanidus.mods.carrierbees.client.render.CarrierBeeRenderer;
+import noobanidus.mods.carrierbees.client.render.DrabbleBeeRenderer;
 import noobanidus.mods.carrierbees.client.render.GenericBeeRenderer;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModParticles;
@@ -40,6 +42,7 @@ public class ClientSetup {
     event.registerEntityRenderer(ModEntities.BOOGER_BEE.get(), CarrierBeeRenderer::new);
 
     event.registerEntityRenderer(ModEntities.GENERIC_BEE.get(), GenericBeeRenderer::new);
+    event.registerEntityRenderer(ModEntities.DRABBLE_BEE.get(), DrabbleBeeRenderer::new);
 
     // TODO: Projectiles
     event.registerEntityRenderer(ModEntities.HONEY_COMB_PROJECTILE.get(), ThrownItemRenderer::new);
@@ -53,12 +56,15 @@ public class ClientSetup {
     event.registerEntityRenderer(ModEntities.JUMBLE_COMB_PROJECTILE.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.BOOGER_COMB_PROJECTILE.get(), ThrownItemRenderer::new);
     event.registerEntityRenderer(ModEntities.GENERIC_COMB_PROJECTILE.get(), ThrownItemRenderer::new);
+    event.registerEntityRenderer(ModEntities.BUCKET_PROJECTILE.get(), ThrownItemRenderer::new);
   }
 
   @SubscribeEvent
   public static void onLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event) {
    event.registerLayerDefinition(GENERIC_BEE_LAYER, GenericBeeModel::createBodyLayer);
+   event.registerLayerDefinition(DRABBLE_BEE_LAYER, DrabbleBeeModel::createBodyLayer);
   }
 
   public static final ModelLayerLocation GENERIC_BEE_LAYER = new ModelLayerLocation(CarrierBees.rl("generic_bee"), "main");
+  public static final ModelLayerLocation DRABBLE_BEE_LAYER = new ModelLayerLocation(CarrierBees.rl("drabble_bee"), "main");
 }

@@ -2,13 +2,10 @@ package noobanidus.mods.carrierbees.setup;
 
 
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.entities.*;
 import noobanidus.mods.carrierbees.init.ModEntities;
 
-@EventBusSubscriber(modid = CarrierBees.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class CommonSetup {
   public static void onAttribute(EntityAttributeCreationEvent event) {
     AttributeSupplier.Builder attr = AdvancedBee.createAttributes();
@@ -23,5 +20,6 @@ public class CommonSetup {
     event.put(ModEntities.JUMBLE_BEE.get(), JumbleBeeEntity.createAttributes().build());
     event.put(ModEntities.GENERIC_BEE.get(), attr.build());
     event.put(ModEntities.BOOGER_BEE.get(), BoogerBeeEntity.createAttributes().build());
+    event.put(ModEntities.DRABBLE_BEE.get(), DrabbleBeeEntity.createAttributes().build());
   }
 }
