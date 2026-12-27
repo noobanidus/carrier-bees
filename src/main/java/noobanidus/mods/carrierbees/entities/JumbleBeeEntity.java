@@ -7,6 +7,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import noobanidus.mods.carrierbees.config.ConfigManager;
 import noobanidus.mods.carrierbees.entities.projectiles.JumbleCombEntity;
 
@@ -37,7 +38,7 @@ public class JumbleBeeEntity extends AdvancedBee{
 
     @Override
     public boolean canUse() {
-      return this.parentEntity.getTarget() != null;
+      return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
     }
 
     @Override
@@ -47,7 +48,7 @@ public class JumbleBeeEntity extends AdvancedBee{
 
     @Override
     public boolean canContinueToUse() {
-      return true;
+      return this.parentEntity.isAngry();
     }
 
     @Override
@@ -70,7 +71,7 @@ public class JumbleBeeEntity extends AdvancedBee{
           double d2 = livingentity.getX() - this.parentEntity.getX();
           double d3 = livingentity.getY(0.5D) - (0.5D + this.parentEntity.getY(0.5D));
           double d4 = livingentity.getZ() - this.parentEntity.getZ();
-          JumbleCombEntity honeycomb = new JumbleCombEntity(this.parentEntity, d2, d3, d4, world);
+          JumbleCombEntity honeycomb = new JumbleCombEntity(this.parentEntity, new Vec3(d2, d3, d4), world);
           honeycomb.setPos(this.parentEntity.getX(), this.parentEntity.getY(0.5D) + 0.2D, honeycomb.getZ());
           world.addFreshEntity(honeycomb);
           this.attackTimer = -40;

@@ -17,7 +17,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -55,9 +54,11 @@ import java.util.UUID;
 public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvancedBee {
   public static final int TICKS_PER_FLAP = Mth.ceil(1.4959966F);
   private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(AdvancedBee.class, EntityDataSerializers.BYTE);
+  private static final EntityDataAccessor<Integer> DATA_ANGER = SynchedEntityData.defineId(AdvancedBee.class, EntityDataSerializers.INT);
   private float rollAmount;
   private float rollAmountO;
   private int underWaterTicks;
+  private int timeSinceSting;
   private UUID targetPlayer;
   protected boolean shouldSting = true;
 
@@ -85,6 +86,7 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
   protected void defineSynchedData(SynchedEntityData.Builder builder) {
     super.defineSynchedData(builder);
     builder.define(DATA_FLAGS_ID, (byte) 0);
+    builder.define(DATA_ANGER, 0);
   }
 
   @Override
@@ -101,14 +103,12 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
 
   @Override
   protected void registerGoals() {
-    PathfinderMob mob = this;
     if (shouldSting) {
-      this.goalSelector.addGoal(0, new MeleeAttackGoal(mob, 1.4F, true));
+      this.goalSelector.addGoal(0, new StingGoal(this, 1.4D, true));
     }
     this.goalSelector.addGoal(8, new AdvancedBee.BeeWanderGoal());
     this.goalSelector.addGoal(9, new FloatGoal(this));
-    // TODO: For others
-    this.targetSelector.addGoal(1, new AngerGoal(this).setAlertOthers(BombleBeeEntity.class, CarrierBeeEntity.class, FumbleBeeEntity.class));
+    this.targetSelector.addGoal(1, new AngerGoal(this).setAlertOthers());
     this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (pos) -> Math.abs(pos.getY() - this.getY()) <= 4.0D));
   }
 
@@ -123,6 +123,7 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
 
   @Override
   public boolean doHurtTarget(Entity entity) {
+    this.setHasStung(true);
     DamageSource damagesource = this.damageSources().sting(this);
     boolean flag = entity.hurt(damagesource, (float) ((int) this.getAttributeValue(Attributes.ATTACK_DAMAGE)));
     if (flag) {
@@ -181,10 +182,19 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
       this.hurt(this.damageSources().drown(), 1.0F);
     }
 
-    // TODO: Persistent anger target
-    LivingEntity target = this.getTarget();
-    if (target != null) {
-      this.setLastHurtByMob(target);
+    if (this.hasStung()) {
+      this.timeSinceSting++;
+      if (ConfigManager.getStingKills() && this.timeSinceSting % 5 == 0 && this.random.nextInt(Mth.clamp(1200 - this.timeSinceSting, 1, 1200)) == 0) {
+        this.hurt(this.damageSources().generic(), this.getHealth());
+      }
+    }
+
+    if (this.isAngry()) {
+      this.setAnger(this.getAnger() - 1);
+      LivingEntity target = this.getTarget();
+      if (ConfigManager.getAlwaysAngry() && target != null) {
+        this.setBeeAttacker(target);
+      }
     }
   }
 
@@ -192,7 +202,7 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
   public void aiStep() {
     super.aiStep();
     if (!this.level().isClientSide) {
-      boolean flag = this.getTarget() != null && this.getTarget()
+      boolean flag = this.isAngry() && !this.hasStung() && this.getTarget() != null && this.getTarget()
           .distanceToSqr(this) < 4.0;
       this.setRolling(flag);
     }
@@ -207,6 +217,14 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
 
   private void setRolling(boolean isRolling) {
     this.setFlag(2, isRolling);
+  }
+
+  public boolean hasStung() {
+    return this.getFlag(4);
+  }
+
+  private void setHasStung(boolean hasStung) {
+    this.setFlag(4, hasStung);
   }
 
   private void setFlag(int flagId, boolean value) {
@@ -293,12 +311,12 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
     if (this.isInvulnerableTo(source)) {
       return false;
     } else {
-      Entity attacker = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
+      Entity attacker = source.getEntity();
       if (attacker instanceof IAdvancedBee || attacker instanceof Bee) {
         return false;
       }
-      if (!this.level().isClientSide() && !this.isNoAi() && attacker instanceof Player player && !player.isCreative()) {
-        this.setLastHurtByMob(player);
+      if (!this.level().isClientSide() && !this.isNoAi() && attacker instanceof Player player && !player.isCreative() && this.hasLineOfSight(player)) {
+        this.setBeeAttacker(player);
         this.setLastHurtByPlayer(player);
       }
       return super.hurt(source, amount);
@@ -327,7 +345,7 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
 
   public boolean noSnipe() {
     if (!ConfigManager.getSniperMode()) {
-      return this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 400 && BehaviorUtils.canSee(this, this.getTarget());
+      return this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 400 && this.hasLineOfSight(this.getTarget());
     }
     return false;
   }
@@ -340,25 +358,68 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
   @Override
   public void readAdditionalSaveData(CompoundTag compound) {
     super.readAdditionalSaveData(compound);
-    if (compound.hasUUID("targetPlayer"))
+    this.setHasStung(compound.getBoolean("HasStung"));
+    this.setAnger(compound.getInt("Anger"));
+    if (compound.hasUUID("targetPlayer")) {
       this.targetPlayer = compound.getUUID("targetPlayer");
-    Player player = this.level().getPlayerByUUID(this.targetPlayer);
-    if (player != null) {
-      setLastHurtByMob(player);
-      setLastHurtByPlayer(player);
+      Player player = this.level().getPlayerByUUID(this.targetPlayer);
+      if (player != null) {
+        setLastHurtByMob(player);
+        setLastHurtByPlayer(player);
+      }
     }
   }
 
   @Override
   public void addAdditionalSaveData(CompoundTag compound) {
     super.addAdditionalSaveData(compound);
+    compound.putBoolean("HasStung", this.hasStung());
+    compound.putInt("Anger", this.getAnger());
     if (this.targetPlayer != null) {
       compound.putUUID("targetPlayer", this.targetPlayer);
     }
   }
 
+  @Override
   public boolean isAngry() {
-    return false;
+    return ConfigManager.getAlwaysAngry() || this.getAnger() > 0;
+  }
+
+  private int getAnger() {
+    if (ConfigManager.getAlwaysAngry()) {
+      return 9999;
+    }
+    return this.entityData.get(DATA_ANGER);
+  }
+
+  private void setAnger(int anger) {
+    if (!ConfigManager.getAlwaysAngry()) {
+      this.entityData.set(DATA_ANGER, anger);
+    }
+  }
+
+  private void setBeeAttacker(LivingEntity attacker) {
+    this.setAnger(400 + this.random.nextInt(400));
+    this.setLastHurtByMob(attacker);
+  }
+
+  static class StingGoal extends MeleeAttackGoal {
+    private final AdvancedBee bee;
+
+    StingGoal(AdvancedBee bee, double speed, boolean longMemory) {
+      super(bee, speed, longMemory);
+      this.bee = bee;
+    }
+
+    @Override
+    public boolean canUse() {
+      return super.canUse() && this.bee.isAngry() && !this.bee.hasStung();
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+      return super.canContinueToUse() && this.bee.isAngry() && !this.bee.hasStung();
+    }
   }
 
   static class AngerGoal extends HurtByTargetGoal {
@@ -376,13 +437,13 @@ public abstract class AdvancedBee extends Animal implements FlyingAnimal, IAdvan
         return false;
       }
 
-      return potentialTarget != null && BehaviorUtils.canSee(this.mob, potentialTarget);
+      return potentialTarget != null && this.mob.hasLineOfSight(potentialTarget);
     }
 
     @Override
     protected void alertOther(Mob mob, LivingEntity target) {
       if (mob instanceof AdvancedBee advancedBee) {
-        advancedBee.setLastHurtByMob(target);
+        advancedBee.setBeeAttacker(target);
       }
     }
 

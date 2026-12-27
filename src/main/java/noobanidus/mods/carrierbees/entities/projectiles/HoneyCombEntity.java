@@ -33,7 +33,7 @@ public class HoneyCombEntity extends AbstractHurtingProjectile implements ItemSu
 
   @Nullable
   public MobEffectInstance getInstance() {
-    return new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2, ConfigManager.getHoneycombSlow());
+    return new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ConfigManager.getHoneycombSlow(), 2);
   }
 
   @Override

@@ -1,10 +1,9 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
-import net.minecraft.world.level().block.state.BlockState;
-import net.minecraft.world.level().block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.item.ItemStack;
@@ -16,11 +15,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.level().Level;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 
 import noobanidus.mods.carrierbees.config.ConfigManager;
-import noobanidus.mods.carrierbees.entities.AppleBeeEntity;
 import noobanidus.mods.carrierbees.entities.IAdvancedBee;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
@@ -29,10 +28,6 @@ import noobanidus.mods.carrierbees.init.ModSounds;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@OnlyIn(
-    value = Dist.CLIENT,
-    _interface = ItemSupplier.class
-)
 public class ThimbleCombEntity extends HoneyCombEntity {
   private static ItemStack THIMBLE_COMB = ItemStack.EMPTY;
 
@@ -40,8 +35,8 @@ public class ThimbleCombEntity extends HoneyCombEntity {
     super(type, world);
   }
 
-  public ThimbleCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
-    super(ModEntities.THIMBLE_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
+  public ThimbleCombEntity(LivingEntity parent, Vec3 movement, Level world) {
+    super(ModEntities.THIMBLE_COMB_PROJECTILE.get(), parent, movement, world);
   }
 
   @Override
@@ -69,13 +64,13 @@ public class ThimbleCombEntity extends HoneyCombEntity {
           LivingEntity living = (LivingEntity) ray2.getEntity();
           DamageSource source;
           if (shootingEntity instanceof LivingEntity) {
-            source = DamageSource.mobAttack((LivingEntity) shootingEntity).setMagic();
+            source = damageSources().indirectMagic(shootingEntity, this);
           } else {
-            source = DamageSource.MAGIC;
+            source = damageSources().magic();
           }
           living.hurt(source, ConfigManager.getHoneycombDamage(shootingEntity));
           BlockState state = entity.level().getBlockState(entity.blockPosition());
-          VoxelShape shape = state.getShape(entity.level, entity.blockPosition());
+          VoxelShape shape = state.getShape(entity.level(), entity.blockPosition());
           if (shape.isEmpty() || !(shape.bounds().getYsize() < 1)) {
             entity.level().setBlockAndUpdate(entity.blockPosition().above(), Blocks.COBWEB.defaultBlockState());
           }
@@ -84,11 +79,11 @@ public class ThimbleCombEntity extends HoneyCombEntity {
           level().addParticle(ParticleTypes.FALLING_HONEY, living.getX(), living.getY(), living.getZ(), 0, 0, 0);
           level().playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
           for (LivingEntity l : list) {
-            if (l == shootingEntity || l instanceof AppleBeeEntity || l instanceof Bee) {
+            if (l == shootingEntity || l instanceof IAdvancedBee || l instanceof Bee) {
               continue;
             }
             state = entity.level().getBlockState(entity.blockPosition());
-            shape = state.getShape(entity.level, entity.blockPosition());
+            shape = state.getShape(entity.level(), entity.blockPosition());
             if (shape.isEmpty() || !(shape.bounds().getYsize() < 1)) {
               entity.level().setBlockAndUpdate(entity.blockPosition().above(), Blocks.COBWEB.defaultBlockState());
             }
@@ -99,7 +94,7 @@ public class ThimbleCombEntity extends HoneyCombEntity {
       }
     }
     if (!level().isClientSide) {
-      this.remove();
+      this.discard();
     }
   }
 

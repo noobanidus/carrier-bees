@@ -1,21 +1,17 @@
 package noobanidus.mods.carrierbees.entities.projectiles;
 
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.level().Level;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 
 import noobanidus.mods.carrierbees.init.ModEffects;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
 
-@OnlyIn(
-    value = Dist.CLIENT,
-    _interface = ItemSupplier.class
-)
 public class DrumbleCombEntity extends HoneyCombEntity {
   private static ItemStack DRUMBLE_COMB = ItemStack.EMPTY;
 
@@ -23,8 +19,8 @@ public class DrumbleCombEntity extends HoneyCombEntity {
     super(type, world);
   }
 
-  public DrumbleCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
-    super(ModEntities.DRUMBLE_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
+  public DrumbleCombEntity(LivingEntity parent, Vec3 movement, Level world) {
+    super(ModEntities.DRUMBLE_COMB_PROJECTILE.get(), parent, movement, world);
   }
 
   @Override
@@ -37,6 +33,6 @@ public class DrumbleCombEntity extends HoneyCombEntity {
 
   @Override
   public MobEffectInstance getInstance() {
-    return new MobEffectInstance(ModEffects.DRUMBLE.get(), 20 * 10);
+    return new MobEffectInstance(ModEffects.DRUMBLE, 20 * 10);
   }
 }

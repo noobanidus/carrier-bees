@@ -8,6 +8,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 
 import noobanidus.mods.carrierbees.CarrierBees;
@@ -42,12 +43,12 @@ public class CarrierBeeEntity extends AdvancedBee{
 
     @Override
     public boolean canUse() {
-      return this.parentEntity.getTarget() != null;
+      return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
     }
 
     @Override
     public boolean canContinueToUse() {
-      return true;
+      return this.parentEntity.isAngry();
     }
 
     @Override
@@ -75,7 +76,7 @@ public class CarrierBeeEntity extends AdvancedBee{
           double d2 = livingentity.getX() - this.parentEntity.getX();
           double d3 = livingentity.getY(0.5D) - (0.5D + this.parentEntity.getY(0.5D));
           double d4 = livingentity.getZ() - this.parentEntity.getZ();
-          HoneyCombEntity honeycomb = new HoneyCombEntity(this.parentEntity, d2, d3, d4, world);
+          HoneyCombEntity honeycomb = new HoneyCombEntity(this.parentEntity, new Vec3(d2, d3, d4), world);
           honeycomb.setPos(this.parentEntity.getX(), this.parentEntity.getY(0.5D) + 0.5D, honeycomb.getZ());
           world.addFreshEntity(honeycomb);
           this.attackTimer = -40;

@@ -2,7 +2,6 @@ package noobanidus.mods.carrierbees.entities.projectiles;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +12,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.level().Level;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 
 import noobanidus.mods.carrierbees.config.ConfigManager;
@@ -33,8 +33,8 @@ public class BoogerCombEntity extends HoneyCombEntity {
     super(type, world);
   }
 
-  public BoogerCombEntity(LivingEntity parent, double accelX, double accelY, double accelZ, Level world) {
-    super(ModEntities.BOOGER_COMB_PROJECTILE.get(), parent, accelX, accelY, accelZ, world);
+  public BoogerCombEntity(LivingEntity parent, Vec3 movement, Level world) {
+    super(ModEntities.BOOGER_COMB_PROJECTILE.get(), parent, movement, world);
   }
 
   @Override
@@ -67,9 +67,9 @@ public class BoogerCombEntity extends HoneyCombEntity {
           LivingEntity living = (LivingEntity) ray2.getEntity();
           DamageSource source;
           if (shootingEntity instanceof LivingEntity) {
-            source = DamageSource.mobAttack((LivingEntity) shootingEntity).setMagic();
+            source = damageSources().indirectMagic(shootingEntity, this);
           } else {
-            source = DamageSource.MAGIC;
+            source = damageSources().magic();
           }
           living.hurt(source, ConfigManager.getHoneycombDamage(shootingEntity));
           double val = ConfigManager.getHoneycombSize();
@@ -77,7 +77,7 @@ public class BoogerCombEntity extends HoneyCombEntity {
           level().addParticle(ModParticles.FALLING_BOOGER.get(), living.getX(), living.getY(), living.getZ(), 0, 0, 0);
           level().playSound(null, this.blockPosition(), ModSounds.SPLOOSH.get(), SoundSource.HOSTILE, 1f, 0.5f);
           for (LivingEntity l : list) {
-            if (l == shootingEntity || l instanceof AppleBeeEntity || l instanceof Bee) {
+            if (l == shootingEntity || l instanceof IAdvancedBee || l instanceof Bee) {
               continue;
             }
             l.hurt(source, ConfigManager.getHoneycombDamage(shootingEntity));
@@ -87,7 +87,7 @@ public class BoogerCombEntity extends HoneyCombEntity {
       }
     }
     if (!level().isClientSide) {
-      this.remove();
+      this.discard();
     }
   }
 

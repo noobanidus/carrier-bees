@@ -7,6 +7,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import noobanidus.mods.carrierbees.entities.projectiles.BombEntity;
 import noobanidus.mods.carrierbees.world.BeeExplosion;
 
@@ -53,7 +54,7 @@ public class BombleBeeEntity extends AdvancedBee {
   @Override
   public void die(DamageSource death) {
     super.die(death);
-    BeeExplosion.createExplosion(this.level(), this, this.getX(), this.getY(0.0625D), this.getY());
+    BeeExplosion.createExplosion(this.level(), this, this.getX(), this.getY(0.0625D), this.getZ());
   }
 
   static class BombProjectileAttackGoal extends Goal {
@@ -66,12 +67,12 @@ public class BombleBeeEntity extends AdvancedBee {
 
     @Override
     public boolean canUse() {
-      return this.parentEntity.getTarget() != null;
+      return this.parentEntity.getTarget() != null && this.parentEntity.isAngry();
     }
 
     @Override
     public boolean canContinueToUse() {
-      return true;
+      return this.parentEntity.isAngry();
     }
 
     @Override
@@ -99,7 +100,7 @@ public class BombleBeeEntity extends AdvancedBee {
           double d2 = livingentity.getX() - this.parentEntity.getX();
           double d3 = livingentity.getY(0.5D) - (0.5D + this.parentEntity.getY(0.5D));
           double d4 = livingentity.getZ() - this.parentEntity.getZ();
-          BombEntity bomb = new BombEntity(this.parentEntity, d2, d3, d4, world);
+          BombEntity bomb = new BombEntity(this.parentEntity, new Vec3(d2, d3, d4), world);
           bomb.setPos(this.parentEntity.getX(), this.parentEntity.getY(0.5D) + 0.5D, bomb.getZ());
           world.addFreshEntity(bomb);
           this.attackTimer = -40;

@@ -249,6 +249,7 @@ public class ConfigManager {
       honeycomb_slow = -1;
       honeycomb_size = -1;
       always_angry = -1;
+      sting_kills = -1;
       damage_amount = -1;
       damage_chance = -1;
       nice_mode = -1;
