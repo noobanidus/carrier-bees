@@ -33,7 +33,6 @@ public class CarrierBees {
   public CarrierBees(ModContainer container, IEventBus modBus) {
     container.registerConfig(ModConfig.Type.COMMON, ConfigManager.COMMON_CONFIG);
 
-    modBus.addListener(CommonSetup::setup);
     modBus.addListener(CommonSetup::onAttribute);
     modBus.addListener(ConfigManager::configReloaded);
     NeoForge.EVENT_BUS.addListener(this::onCommands);
