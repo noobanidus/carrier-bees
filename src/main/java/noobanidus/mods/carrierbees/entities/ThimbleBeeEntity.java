@@ -38,27 +38,29 @@ public class ThimbleBeeEntity extends AdvancedBee {
         .add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0D).add(Attributes.FOLLOW_RANGE, 128.0D);
   }
 
-/*  @Override
-  public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data, @Nullable CompoundTag nbt) {
-    if (ConfigManager.getAdditionalThimblebees()) {
-      if (nbt == null || !nbt.contains("summoned")) {
-        if (nbt == null) {
-          nbt = new CompoundTag();
-        }
-        nbt.putBoolean("summoned", true);
-        if (world instanceof ServerLevel) {
-          int count = random.nextInt(1) + 1;
-          for (int i = 0; i < count; i++) {
-            ThimbleBeeEntity entity = ModEntities.THIMBLE_BEE.get().create((ServerLevel) world, nbt, null, null, blockPosition(), reason, true, true);
-            if (entity != null) {
-              world.addFreshEntity(entity);
-            }
-          }
+  @Nullable
+  @Override
+  public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data) {
+    if (ConfigManager.getAdditionalThimblebees() && !(data instanceof ThimbleGroupData)) {
+      data = new ThimbleGroupData();
+      int count = this.random.nextInt(3);
+      for (int i = 0; i < count; i++) {
+        ThimbleBeeEntity bee = ModEntities.THIMBLE_BEE.get().create(level.getLevel());
+        if (bee != null) {
+          bee.moveTo(this.getX(), this.getY(), this.getZ(), this.random.nextFloat() * 360.0F, 0.0F);
+          EventHooks.finalizeMobSpawn(bee, level, difficulty, reason, data);
+          level.addFreshEntity(bee);
         }
       }
     }
-    return super.finalizeSpawn(world, difficulty, reason, data, nbt);
-  }*/
+    return super.finalizeSpawn(level, difficulty, reason, data);
+  }
+
+  private static class ThimbleGroupData extends AgeableMob.AgeableMobGroupData {
+    private ThimbleGroupData() {
+      super(false);
+    }
+  }
 
   static class HoneycombProjectileAttackGoal extends Goal {
     private final ThimbleBeeEntity parentEntity;
