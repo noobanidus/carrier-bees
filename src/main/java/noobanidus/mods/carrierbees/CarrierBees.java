@@ -34,8 +34,6 @@ public class CarrierBees {
     ModSounds.register(modBus);
     ModItems.register(modBus);
     ModEffects.register(modBus);
-    ModBlocks.register(modBus);
-    ModBlockEntities.register(modBus);
     ModParticles.register(modBus);
     ModCreativeTabs.register(modBus);
   }

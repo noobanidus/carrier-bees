@@ -5,7 +5,6 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import noobanidus.mods.carrierbees.CarrierBees;
 import noobanidus.mods.carrierbees.CarrierBeesTags;
-import noobanidus.mods.carrierbees.init.ModBlocks;
 import noobanidus.mods.carrierbees.init.ModEffects;
 import noobanidus.mods.carrierbees.init.ModEntities;
 import noobanidus.mods.carrierbees.init.ModItems;
@@ -40,7 +39,6 @@ public class CarrierBeesLanguageProvider extends LanguageProvider {
     add("carrierbees.advancements.root.title", "Carried Away");
     add("carrierbees.advancements.root.title.desc", "No bath-houses included, sorry.");
 
-    addBlock(ModBlocks.CRAWL, getDescription(ModBlocks.CRAWL));
     addEffect(ModEffects.CRUMBLE, getDescription(ModEffects.CRUMBLE));
     addEffect(ModEffects.DRUMBLE, getDescription(ModEffects.DRUMBLE));
     addEffect(ModEffects.EXPLOSIVE, getDescription(ModEffects.EXPLOSIVE));

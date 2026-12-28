@@ -7,6 +7,7 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import noobanidus.mods.carrierbees.CarrierBees;
@@ -24,15 +25,19 @@ public class CarrierBeesDataGenerators {
     CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
     ExistingFileHelper helper = event.getExistingFileHelper();
 
-    CarrierBeesBlockTagProvider blocks = new CarrierBeesBlockTagProvider(output, provider, helper);
+    BlockTagsProvider blocks = new BlockTagsProvider(output, provider, CarrierBees.MODID, helper) {
+      @Override
+      protected void addTags(HolderLookup.Provider provider) {
+      }
+    };
     generator.addProvider(event.includeServer(), blocks);
+
     generator.addProvider(event.includeServer(), new CarrierBeesItemTagProvider(output, provider, blocks.contentsGetter(), helper));
     generator.addProvider(event.includeServer(), new CarrierBeesMobEffectTagProvider(output, provider, helper));
     generator.addProvider(event.includeServer(), new CarrierBeesEntityTagsProvider(output, provider, helper));
     generator.addProvider(event.includeServer(), new CarrierBeesDamageTypeTagProvider(output, provider, helper));
     generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(), List.of(new LootTableProvider.SubProviderEntry(CarrierBeesEntityLootProvider::new, LootContextParamSets.ENTITY)), provider));
     generator.addProvider(event.includeClient(), new CarrierBeesLanguageProvider(output));
-    generator.addProvider(event.includeClient(), new CarrierBeesBlockStateProvider(output, helper));
     generator.addProvider(event.includeClient(), new CarrierBeesItemModelProvider(output, helper));
     generator.addProvider(event.includeClient(), new CarrierBeesParticleProvider(output, helper));
   }
